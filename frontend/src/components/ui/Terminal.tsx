@@ -1,0 +1,286 @@
+"use client";
+
+import { useState, useEffect, useRef, KeyboardEvent } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, Terminal as TermIcon, Minus, Maximize2 } from "lucide-react";
+import { PROFILE } from "@/data/profile";
+
+const PROMPT = "kishan@kishantech:~$";
+
+type Line = { type: "input" | "output" | "error"; text: string };
+
+const COMMANDS: Record<string, () => string[]> = {
+  help: () => [
+    "Available commands:",
+    "  about        — Full developer bio and university background",
+    "  skills       — Technical proficiencies & categories",
+    "  projects     — List all 5 portfolio projects & live links",
+    "  aegis        — Deep dive: Aegis women-safety app",
+    "  safetynet    — Deep dive: SafetyNet+ ML cybersecurity app",
+    "  chitti       — Deep dive: Chitti AI security assistant",
+    "  learning     — DSA in C++ & AWS cloud learning journey",
+    "  certs        — AWS & AI certifications",
+    "  experience   — Professional experience at MIST IT Services",
+    "  contact      — Email, LinkedIn, GitHub, domain",
+    "  clear        — Clear the terminal buffer",
+    "  help         — Display this manual",
+  ],
+  about: () => [
+    "┌─────────────────────────────────────────────────────────────┐",
+    `│  Name:       ${PROFILE.name.padEnd(46)} │`,
+    `│  Role:       ${PROFILE.headline.padEnd(46)} │`,
+    `│  Subline:    ${PROFILE.subline.padEnd(46)} │`,
+    `│  Degree:     B.Sc. Information Technology                  │`,
+    `│  College:    Rajiv Gandhi College, Vashi (Univ of Mumbai)  │`,
+    `│  Timeline:   Graduating June 2027                          │`,
+    `│  Location:   ${PROFILE.location.padEnd(46)} │`,
+    "└─────────────────────────────────────────────────────────────┘",
+  ],
+  skills: () => [
+    "Skills & Proficiencies (from profile):",
+    ...PROFILE.skills.map(
+      (s) => `  [${s.status.padEnd(12)}] ${s.name} (${s.category})`
+    ),
+  ],
+  projects: () => [
+    "Projects:",
+    ...PROFILE.projects.map(
+      (p) => `  • ${p.title.padEnd(24)} [${p.status}] -> ${p.liveUrl || "(Not hosted yet - GitHub only)"}`
+    ),
+    "",
+    "Tip: Type 'aegis', 'safetynet' or 'chitti' for detailed specs.",
+  ],
+  aegis: () => [
+    "Project: Aegis (Signature Women-Safety App)",
+    "─────────────────────────────────────────────────────────",
+    "• Direct emergency response system with email authentication",
+    "• One-tap high-visibility triggers: Cab, Police, Ambulance",
+    "• Automatically broadcasts user GPS coordinates to nearest station",
+    "• Tech: Python, Flask, JavaScript, Geolocation API, SQLite",
+    "• Live: https://aegis.kishantech.me",
+  ],
+  safetynet: () => [
+    "Project: SafetyNet+",
+    "─────────────────────────────────────────────────────────",
+    "• Machine learning cybersecurity web application",
+    "• Classifies spam text and phishing URLs in real-time",
+    "• Tech: Flask, Scikit-learn, NLP heuristics, JavaScript",
+    "• Live: https://safety.kishantech.me",
+  ],
+  chitti: () => [
+    "Project: Chitti (AI Security Assistant)",
+    "─────────────────────────────────────────────────────────",
+    "• Asynchronous threat evaluation FastAPI microservice",
+    "• Phishing URL detection model, containerized with Docker",
+    "• Automated GitHub Actions CI/CD deployed on AWS",
+    "• Live: https://chitti.kishantech.me",
+  ],
+  learning: () => [
+    `Learning Journey (DSA in ${PROFILE.learningJourney.dsaLanguage}):`,
+    `  Total Solved: ${PROFILE.learningJourney.dsaSolvedReal} LeetCode problems solved`,
+    ...PROFILE.learningJourney.dsaTopics.map(
+      (t) => `  • ${t.name.padEnd(22)} [${t.status.padEnd(11)}] ${t.solved}/${t.total} (est.)`
+    ),
+    "",
+    "Cloud & DevOps Roadmap:",
+    `  Done/Using:  ${PROFILE.learningJourney.cloudDevops.doneUsing.items.join(" · ")}`,
+    `  In Progress: ${PROFILE.learningJourney.cloudDevops.inProgress.services.join(" · ")} (CLF-C02 Target: ${PROFILE.learningJourney.cloudDevops.inProgress.target})`,
+    `  Next Phase:  ${PROFILE.learningJourney.cloudDevops.nextPhase.items.join(" · ")}`,
+  ],
+  certs: () => [
+    "Certifications:",
+    ...PROFILE.certifications.map(
+      (c) => `  ✦ ${c.title} — ${c.issuer} (${c.dateOrStatus})`
+    ),
+  ],
+  experience: () => [
+    "Experience:",
+    ...PROFILE.experience.map(
+      (e) => `  • ${e.role} @ ${e.company} (${e.period}, ${e.location})\n    - ${e.description.join("\n    - ")}`
+    ),
+  ],
+  contact: () => [
+    `Email:    ${PROFILE.email}`,
+    `GitHub:   ${PROFILE.github}`,
+    `LinkedIn: ${PROFILE.linkedin}`,
+    `Domain:   https://${PROFILE.domain}`,
+  ],
+};
+
+export default function Terminal() {
+  const [open, setOpen] = useState(false);
+  const [lines, setLines] = useState<Line[]>([
+    { type: "output", text: "Kishan Tiwari Portfolio Terminal v2.0 (Aspiring Full-Stack Software Engineer)" },
+    { type: "output", text: "Type 'help' to view available commands, or 'projects' to browse." },
+  ]);
+  const [input, setInput] = useState("");
+  const [history, setHistory] = useState<string[]>([]);
+  const [histIdx, setHistIdx] = useState(-1);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const handleKey = (e: globalThis.KeyboardEvent) => {
+      if ((e.ctrlKey && e.key === "`") || e.key === "~" || (e.key === "`" && !e.shiftKey && !e.ctrlKey && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement))) {
+        e.preventDefault();
+        setOpen((prev) => !prev);
+      }
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [open]);
+
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => inputRef.current?.focus(), 80);
+      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [open, lines]);
+
+  const runCommand = (cmd: string) => {
+    const trimmed = cmd.trim();
+    if (!trimmed) return;
+
+    setHistory((prev) => [trimmed, ...prev]);
+    setHistIdx(-1);
+
+    const newLines: Line[] = [{ type: "input", text: trimmed }];
+
+    if (trimmed.toLowerCase() === "clear") {
+      setLines([]);
+      setInput("");
+      return;
+    }
+
+    const handler = COMMANDS[trimmed.toLowerCase()];
+    if (handler) {
+      const output = handler();
+      output.forEach((t) => newLines.push({ type: "output", text: t }));
+    } else {
+      newLines.push({
+        type: "error",
+        text: `Command not recognized: '${trimmed}'. Type 'help' for options.`,
+      });
+    }
+
+    setLines((prev) => [...prev, ...newLines]);
+    setInput("");
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      runCommand(input);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (history.length === 0) return;
+      const nextIdx = Math.min(histIdx + 1, history.length - 1);
+      setHistIdx(nextIdx);
+      setInput(history[nextIdx]);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (histIdx > 0) {
+        const nextIdx = histIdx - 1;
+        setHistIdx(nextIdx);
+        setInput(history[nextIdx]);
+      } else {
+        setHistIdx(-1);
+        setInput("");
+      }
+    }
+  };
+
+  return (
+    <>
+      {/* Floating launcher button */}
+      <button
+        onClick={() => setOpen(true)}
+        aria-label="Open Interactive Terminal"
+        className="fixed bottom-6 right-6 z-[400] w-12 h-12 rounded-xl bg-surface-950 border border-crimson-600/70 text-crimson-400 flex items-center justify-center shadow-glow-crimson hover:scale-105 hover:bg-crimson-950/40 transition-all group"
+      >
+        <TermIcon size={20} className="group-hover:text-white transition-colors" />
+        <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-crimson-500 animate-pulse" />
+      </button>
+
+      {/* Terminal Modal */}
+      <AnimatePresence>
+        {open && (
+          <div className="fixed inset-0 z-[600] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-3xl h-[560px] rounded-2xl bg-surface-950 border border-crimson-700/60 shadow-2xl flex flex-col overflow-hidden relative"
+            >
+              {/* Terminal Title Bar */}
+              <div className="flex items-center justify-between px-4 py-3 bg-surface-900 border-b border-crimson-900/40 select-none">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-crimson-600 cursor-pointer" onClick={() => setOpen(false)} />
+                  <div className="w-3 h-3 rounded-full bg-amber-500/80 cursor-pointer" />
+                  <div className="w-3 h-3 rounded-full bg-emerald-500/80 cursor-pointer" />
+                  <span className="ml-3 text-xs font-mono text-slate-400">
+                    kishan@kishantech: ~ (bash)
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 text-slate-500">
+                  <button
+                    onClick={() => setOpen(false)}
+                    className="p-1 rounded hover:bg-white/5 hover:text-slate-200 transition-colors"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Terminal Body */}
+              <div
+                className="flex-1 p-4 font-mono text-xs overflow-y-auto space-y-1.5 scrollbar-thin text-slate-300 select-text"
+                onClick={() => inputRef.current?.focus()}
+              >
+                {lines.map((l, i) => (
+                  <div key={i} className="leading-relaxed whitespace-pre-wrap">
+                    {l.type === "input" ? (
+                      <div className="flex gap-2 text-crimson-400 font-semibold">
+                        <span className="text-slate-500">{PROMPT}</span>
+                        <span>{l.text}</span>
+                      </div>
+                    ) : l.type === "error" ? (
+                      <div className="text-crimson-400 font-medium pl-2">{l.text}</div>
+                    ) : (
+                      <div className="text-slate-300 font-light pl-2">{l.text}</div>
+                    )}
+                  </div>
+                ))}
+
+                {/* Active prompt row */}
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="text-slate-500">{PROMPT}</span>
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    className="flex-1 bg-transparent text-white outline-none font-mono text-xs caret-crimson-500"
+                    autoFocus
+                    spellCheck={false}
+                  />
+                </div>
+                <div ref={bottomRef} />
+              </div>
+
+              {/* Status bar */}
+              <div className="px-4 py-1.5 bg-surface-900/60 border-t border-white/5 text-[10px] font-mono text-slate-500 flex justify-between items-center">
+                <span>Tab/Enter: execute · Esc: close</span>
+                <span className="text-crimson-400">STATUS: ONLINE</span>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
