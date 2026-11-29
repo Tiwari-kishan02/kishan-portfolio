@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ExternalLink, ArrowLeft, Shield, MapPin, Phone, Lock, Server, AlertTriangle } from "lucide-react";
-import AegisDemoPhone from "@/components/projects/AegisDemoPhone";
+import { ArrowLeft, Shield, Lock } from "lucide-react";
+import ProjectHeaderActions from "@/components/projects/ProjectHeaderActions";
+import ProjectGallery from "@/components/projects/ProjectGallery";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { PROFILE } from "@/data/profile";
+
+const AegisDemoPhone = dynamic(() => import("@/components/projects/AegisDemoPhone"));
 
 const project = PROFILE.projects.find((p) => p.slug === "aegis")!;
 
 export const metadata: Metadata = {
-  title: `${project.title} — ${PROFILE.name}`,
+  title: project.title,
   description: project.tagline,
 };
 
 export default function AegisPage() {
   return (
-    <main className="min-h-screen pt-24 pb-20 px-6 bg-[#050505] text-slate-100">
+    <main className="min-h-screen pt-24 pb-28 px-6 bg-[#050505] text-slate-100">
       <div className="max-w-5xl mx-auto">
         {/* Back */}
         <Link
@@ -25,8 +29,8 @@ export default function AegisPage() {
         </Link>
 
         {/* Hero */}
-        <AnimatedSection className="mb-12">
-          <div className="flex flex-wrap items-start gap-4 mb-6">
+        <AnimatedSection className="mb-10">
+          <div className="flex flex-wrap items-start gap-4 mb-4">
             <div className="p-4 rounded-2xl bg-crimson-950/60 border border-crimson-800/40 shadow-glow-crimson">
               <Shield size={40} className="text-crimson-400" />
             </div>
@@ -36,7 +40,7 @@ export default function AegisPage() {
                   {project.status}
                 </span>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-black/60 text-slate-300 border border-white/10">
-                  {project.category} · Safety System
+                  {project.category} · Women Safety
                 </span>
               </div>
               <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-2">
@@ -45,15 +49,9 @@ export default function AegisPage() {
               <p className="text-slate-400 text-lg">{project.tagline}</p>
             </div>
           </div>
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-crimson-600 text-white font-semibold text-sm hover:bg-crimson-500 transition-all shadow-glow-crimson"
-          >
-            <ExternalLink size={15} />
-            Visit Live Site
-          </a>
+
+          {/* Action buttons (Live Demo + GitHub) with sticky mobile bar */}
+          <ProjectHeaderActions project={project} />
         </AnimatedSection>
 
         {/* Problem statement */}
@@ -67,10 +65,10 @@ export default function AegisPage() {
           </p>
         </AnimatedSection>
 
-        {/* Tech stack */}
+        {/* Key Features & Tags */}
         <AnimatedSection className="mb-10">
-          <h2 className="text-xl font-bold text-white mb-4">Tech Stack</h2>
-          <div className="flex flex-wrap gap-2">
+          <h2 className="text-xl font-bold text-white mb-4">Key Capabilities</h2>
+          <div className="flex flex-wrap gap-2 mb-6">
             {project.techStack.map((t) => (
               <span
                 key={t}
@@ -80,7 +78,24 @@ export default function AegisPage() {
               </span>
             ))}
           </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            {project.features.map((feat, idx) => (
+              <div
+                key={idx}
+                className="glass glow-border-crimson rounded-xl p-5 bg-black/40 border border-crimson-950/60"
+              >
+                <div className="text-crimson-400 mb-2">
+                  <Shield size={16} />
+                </div>
+                <h3 className="font-semibold text-white text-sm mb-1">{feat}</h3>
+              </div>
+            ))}
+          </div>
         </AnimatedSection>
+
+        {/* Optional Gallery */}
+        <ProjectGallery screenshots={project.screenshots} projectTitle={project.title} />
 
         {/* Interactive Demo */}
         <AnimatedSection className="mb-14">
@@ -104,16 +119,16 @@ export default function AegisPage() {
           </div>
         </AnimatedSection>
 
-        {/* Architecture */}
+        {/* System Architecture */}
         <AnimatedSection className="glass glow-border-crimson rounded-2xl p-8 mb-10 bg-black/40">
           <h2 className="text-xl font-bold text-white mb-6">System Architecture</h2>
           <div className="flex flex-col items-center gap-3">
             {[
-              "User Client (Email Authentication / Biometric Session)",
-              "Flask REST Controller & Session Token Validation",
+              "User Client (Email Authentication Session)",
+              "Emergency Dispatch Controller & Session Validation",
               "Panic Event Trigger (Cab / Police / Ambulance)",
-              "HTML5 Geolocation API Telemetry Capture",
-              "Haversine Spatial Proximity Algorithm (Nearest Station Lookup)",
+              "Live Location Coordinates Capture",
+              "Proximity Calculation (Nearest Station Lookup)",
               "Emergency Dispatch Pipeline & Dispatch ID Generation",
               "Simulated Police Telemetry Monitor Acknowledgement",
             ].map((step, i, arr) => (
@@ -122,24 +137,6 @@ export default function AegisPage() {
                   {step}
                 </div>
                 {i < arr.length - 1 && <div className="w-px h-5 bg-crimson-600/50" />}
-              </div>
-            ))}
-          </div>
-        </AnimatedSection>
-
-        {/* Features */}
-        <AnimatedSection className="mb-10">
-          <h2 className="text-xl font-bold text-white mb-6">Core Safety Capabilities</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {project.features.map((feat, idx) => (
-              <div
-                key={idx}
-                className="glass glow-border-crimson rounded-xl p-5 bg-black/40 border border-crimson-950/60"
-              >
-                <div className="text-crimson-400 mb-2">
-                  <Shield size={16} />
-                </div>
-                <h3 className="font-semibold text-white text-sm mb-1">{feat}</h3>
               </div>
             ))}
           </div>

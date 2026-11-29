@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink, ArrowLeft, Bot, Cpu, Cloud } from "lucide-react";
-import { Github } from "@/components/ui/Icons";
+import { ArrowLeft, Bot, Cpu, Cloud } from "lucide-react";
+import ProjectHeaderActions from "@/components/projects/ProjectHeaderActions";
+import ProjectGallery from "@/components/projects/ProjectGallery";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { PROFILE } from "@/data/profile";
 
 const project = PROFILE.projects.find((p) => p.slug === "chitti")!;
 
 export const metadata: Metadata = {
-  title: `${project.title} — ${PROFILE.name}`,
+  title: project.title,
   description: project.tagline,
 };
 
 export default function ChittiPage() {
   return (
-    <main className="min-h-screen pt-24 pb-20 px-6 bg-[#050505] text-slate-100">
+    <main className="min-h-screen pt-24 pb-28 px-6 bg-[#050505] text-slate-100">
       <div className="max-w-5xl mx-auto">
         <Link
           href="/projects"
@@ -27,13 +28,13 @@ export default function ChittiPage() {
         <div className="mb-6 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-amber-950/30 border border-amber-600/40">
           <div className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
           <p className="text-xs sm:text-sm text-amber-300 font-semibold">
-            Actively in Development: Model refinement, AWS infrastructure, and pipeline testing in progress
+            Actively in Development: Model serving via FastAPI with planned Docker containerization and AWS CI/CD pipeline
           </p>
         </div>
 
         {/* Hero */}
-        <AnimatedSection className="mb-12">
-          <div className="flex flex-wrap items-start gap-4 mb-6">
+        <AnimatedSection className="mb-10">
+          <div className="flex flex-wrap items-start gap-4 mb-4">
             <div className="p-4 rounded-2xl bg-crimson-950/60 border border-crimson-800/40 shadow-glow-crimson">
               <Bot size={40} className="text-crimson-400" />
             </div>
@@ -53,24 +54,8 @@ export default function ChittiPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-crimson-600 text-white font-semibold text-sm hover:bg-crimson-500 transition-all shadow-glow-crimson"
-            >
-              <ExternalLink size={15} /> Visit Live Deployment
-            </a>
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-crimson-800/60 bg-black/40 text-slate-200 hover:border-crimson-500 hover:text-white transition-all text-sm"
-            >
-              <Github size={15} /> Source Code
-            </a>
-          </div>
+          {/* Action buttons (Live Demo + GitHub) with sticky mobile bar */}
+          <ProjectHeaderActions project={project} />
         </AnimatedSection>
 
         {/* Problem */}
@@ -113,17 +98,20 @@ export default function ChittiPage() {
           </div>
         </AnimatedSection>
 
+        {/* Optional Gallery */}
+        <ProjectGallery screenshots={project.screenshots} projectTitle={project.title} />
+
         {/* Challenges & Learnings */}
         <AnimatedSection className="glass glow-border-crimson rounded-2xl p-8 bg-black/40">
           <h2 className="text-xl font-bold text-white mb-4">Engineering Challenges &amp; Learnings</h2>
-          <ul className="space-y-3">
+          <div className="space-y-3 text-slate-300 text-sm leading-relaxed">
             {project.challenges.map((c, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-slate-300 text-sm leading-relaxed">
-                <span className="text-crimson-400 font-bold">•</span>
-                <span>{c}</span>
-              </li>
+              <p key={idx}>
+                <span className="text-crimson-400 font-semibold">• </span>
+                {c}
+              </p>
             ))}
-          </ul>
+          </div>
         </AnimatedSection>
       </div>
     </main>

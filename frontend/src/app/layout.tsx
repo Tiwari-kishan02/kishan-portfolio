@@ -9,10 +9,13 @@ import CustomCursor from "@/components/layout/CustomCursor";
 import GateIntro from "@/components/intro/GateIntro";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_CONFIG.url;
+const siteTitle = "Kishan Tiwari | Aspiring Full-Stack Software Engineer";
+const siteDescription =
+  "B.Sc. IT student building full-stack web apps with Python, Flask and FastAPI. Projects: Aegis, SafetyNet+, Chitti. Open to internships.";
 
 export const metadata: Metadata = {
-  title: { default: SITE_CONFIG.title, template: "%s | Kishan Tiwari" },
-  description: SITE_CONFIG.description,
+  title: { default: siteTitle, template: "%s | Kishan Tiwari" },
+  description: siteDescription,
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "./",
@@ -31,8 +34,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Kishan Tiwari", url: siteUrl }],
   openGraph: {
-    title: SITE_CONFIG.title,
-    description: SITE_CONFIG.description,
+    title: siteTitle,
+    description: siteDescription,
     url: siteUrl,
     siteName: "Kishan Tiwari",
     type: "website",
@@ -40,8 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_CONFIG.title,
-    description: SITE_CONFIG.description,
+    title: siteTitle,
+    description: siteDescription,
   },
   robots: { index: true, follow: true },
 };
@@ -55,6 +58,7 @@ const personSchema = {
   sameAs: [
     "https://github.com/Tiwari-kishan02",
     "https://www.linkedin.com/in/kishan-tiwari785b2a3b1",
+    "https://leetcode.com/u/KishanOps/",
   ],
   alumniOf: {
     "@type": "EducationalOrganization",
@@ -76,6 +80,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Immediate check to skip intro overlay if already seen in current session */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=new URLSearchParams(window.location.search);if(p.get("intro")!=="1"&&sessionStorage.getItem("kt_intro_seen_v2")==="true"){document.documentElement.classList.add("intro-skipped");}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

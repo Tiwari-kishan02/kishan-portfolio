@@ -18,7 +18,7 @@ export const SITE_CONFIG = {
     aegis: PROFILE.projects[0]?.liveUrl || "https://aegis.kishantech.me",
     safetynet: PROFILE.projects[1]?.liveUrl || "https://safety.kishantech.me",
     chitti: PROFILE.projects[2]?.liveUrl || "https://chitti.kishantech.me",
-    digitalSaathi: PROFILE.projects[3]?.liveUrl || "https://webapp.zaiddev.me",
+    digitalSaathi: PROFILE.projects[3]?.liveUrl || "",
     wumpusSokobanAI: PROFILE.projects[4]?.liveUrl || "",
     safetyNavigationAI: PROFILE.projects[4]?.liveUrl || "",
   },

@@ -72,13 +72,14 @@ export default function About() {
                 <Languages size={15} />
                 <span className="text-xs font-mono uppercase tracking-wider text-slate-300">Spoken Languages</span>
               </div>
+              <p className="text-xs font-mono text-slate-300 mb-2">English, Hindi, Marathi (Basic)</p>
               <div className="flex flex-wrap gap-2 text-xs">
                 {PROFILE.spokenLanguages.map((lang, idx) => (
                   <span
                     key={idx}
                     className="px-2.5 py-1 rounded-lg bg-surface-900 border border-white/5 font-mono text-slate-300"
                   >
-                    {lang.language} <span className="text-crimson-400 text-[10px]">({lang.proficiency})</span>
+                    {lang}
                   </span>
                 ))}
               </div>
@@ -134,15 +135,9 @@ export default function About() {
                 ))}
 
                 {/* Prior Qualifications */}
-                <div className="pt-2 border-t border-white/5 flex flex-wrap gap-4 text-xs">
-                  {PROFILE.priorEducation.map((p, i) => (
-                    <div key={i} className="flex items-center gap-2 text-slate-400">
-                      <Calendar size={13} className="text-crimson-500" />
-                      <span>{p.qualification}:</span>
-                      <span className="font-mono text-slate-200 font-semibold">{p.year}</span>
-                      {p.board && <span className="text-slate-500">({p.board})</span>}
-                    </div>
-                  ))}
+                <div className="pt-2 border-t border-white/5 flex items-center gap-2 text-xs text-slate-400">
+                  <Calendar size={13} className="text-crimson-500 shrink-0" />
+                  <span className="font-mono text-slate-300">{PROFILE.priorEducationSummary}</span>
                 </div>
               </div>
             </div>

@@ -54,11 +54,12 @@ export default function AegisDemoPhone() {
         </div>
       )}
 
-      {/* Phone frame */}
-      <div
-        className="phone-frame relative overflow-hidden bg-[#070709] border border-crimson-900/50 shadow-2xl"
-        style={{ width: 310, height: 590 }}
-      >
+      {/* Phone container with fluid responsive scaling */}
+      <div className="w-full flex justify-center py-2 overflow-hidden">
+        <div
+          className="phone-frame relative overflow-hidden bg-[#070709] border border-crimson-900/50 shadow-2xl rounded-[36px] max-w-full"
+          style={{ width: "min(310px, calc(100vw - 3rem))", height: "min(590px, calc((100vw - 3rem) * 1.9))" }}
+        >
         {/* Notch */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-b-2xl z-20" />
 
@@ -285,6 +286,7 @@ export default function AegisDemoPhone() {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </div>
     </div>
   );

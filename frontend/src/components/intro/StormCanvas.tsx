@@ -18,7 +18,6 @@ interface RainDrop {
 
 export default function StormCanvas({ active, reduceFlashing }: StormCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const rafRef = useRef<number>(0);
   const flashOpacityRef = useRef<number>(0);
   const activeTreeRef = useRef<LightningTree | null>(null);
   const treeLifeRef = useRef<number>(0);
@@ -30,24 +29,32 @@ export default function StormCanvas({ active, reduceFlashing }: StormCanvasProps
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    const isMobile = window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
 
     const onResize = () => {
       if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
     };
+    onResize();
     window.addEventListener("resize", onResize);
 
-    // Initialise rain particles (capped for performance)
-    const rainCount = Math.min(220, Math.floor(width / 7));
+    // Initialise rain particles (lower on mobile to preserve resources)
+    const rainCount = isMobile ? Math.min(75, Math.floor(width / 10)) : Math.min(220, Math.floor(width / 7));
     const rain: RainDrop[] = Array.from({ length: rainCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      len: Math.random() * 22 + 10,
-      speed: Math.random() * 14 + 16,
-      opacity: Math.random() * 0.4 + 0.15,
+      len: Math.random() * 20 + 8,
+      speed: Math.random() * 12 + 14,
+      opacity: Math.random() * 0.35 + 0.1,
     }));
 
     // Trigger primary lightning strike shortly after start
@@ -59,15 +66,17 @@ export default function StormCanvas({ active, reduceFlashing }: StormCanvasProps
       activeTreeRef.current = generateLightningTree(
         { x: startX, y: 0 },
         { x: endX, y: endY },
-        { maxDisplacement: 75, branchProbability: 0.45, depth: 5 }
+        { maxDisplacement: isMobile ? 50 : 75, branchProbability: isMobile ? 0.35 : 0.45, depth: isMobile ? 4 : 5 }
       );
-      treeLifeRef.current = 14; // frames visible
+      treeLifeRef.current = 14;
       flashOpacityRef.current = reduceFlashing ? 0.35 : 0.85;
     };
 
     // Staggered strikes (strictly <= 2 per second for WCAG photosafety)
     const timer1 = setTimeout(triggerStrike, 400);
     const timer2 = setTimeout(triggerStrike, 2100);
+
+    let rafId = 0;
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
@@ -80,75 +89,48 @@ export default function StormCanvas({ active, reduceFlashing }: StormCanvasProps
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Rolling clouds lit by crimson back-glow
-      ctx.save();
-      const cloudGrad = ctx.createRadialGradient(
-        width * 0.5,
-        height * 0.1,
-        20,
-        width * 0.5,
-        height * 0.3,
-        width * 0.7
-      );
-      cloudGrad.addColorStop(0, "rgba(120, 0, 0, 0.28)");
-      cloudGrad.addColorStop(1, "rgba(5, 5, 5, 0)");
-      ctx.fillStyle = cloudGrad;
-      ctx.fillRect(0, 0, width, height * 0.6);
-      ctx.restore();
-
-      // Render Active Lightning Bolt
-      if (activeTreeRef.current && treeLifeRef.current > 0) {
-        renderLightningOnCanvas(ctx, activeTreeRef.current, {
-          glowColor: "rgba(229, 56, 59, 0.95)",
-          coreColor: "#ffffff",
-          reducedFlash: reduceFlashing,
-        });
-        treeLifeRef.current--;
-        if (treeLifeRef.current <= 0) {
-          activeTreeRef.current = null;
-        }
-      }
-
       // Flash overlay
       if (flashOpacityRef.current > 0.01) {
-        ctx.save();
-        ctx.fillStyle = reduceFlashing
-          ? `rgba(186, 24, 27, ${flashOpacityRef.current * 0.4})`
-          : `rgba(255, 230, 235, ${flashOpacityRef.current})`;
+        ctx.fillStyle = `rgba(240, 246, 255, ${flashOpacityRef.current})`;
         ctx.fillRect(0, 0, width, height);
-        ctx.restore();
-        flashOpacityRef.current *= 0.82; // Fast decay
+        flashOpacityRef.current *= 0.84;
       }
 
-      // Render Rain Particles
-      ctx.save();
-      ctx.strokeStyle = "rgba(180, 200, 220, 0.45)";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      for (let i = 0; i < rain.length; i++) {
-        const drop = rain[i];
-        ctx.moveTo(drop.x, drop.y);
-        ctx.lineTo(drop.x + 3, drop.y + drop.len); // slight wind slant
+      // Render lightning bolt
+      if (activeTreeRef.current && treeLifeRef.current > 0) {
+        renderLightningOnCanvas(ctx, activeTreeRef.current, {
+          glowColor: "#c1121f",
+          coreColor: "#ffffff",
+          reducedFlash: isMobile,
+        });
+        treeLifeRef.current--;
+      }
 
+      // Render rain drops
+      ctx.strokeStyle = "rgba(180, 200, 220, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const drop of rain) {
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x - 1.5, drop.y + drop.len);
         drop.y += drop.speed;
-        drop.x += 1.8;
+        drop.x -= 0.7;
         if (drop.y > height) {
           drop.y = -drop.len;
           drop.x = Math.random() * width;
         }
       }
       ctx.stroke();
-      ctx.restore();
 
-      rafRef.current = requestAnimationFrame(render);
+      rafId = requestAnimationFrame(render);
     };
 
-    rafRef.current = requestAnimationFrame(render);
+    rafId = requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(rafRef.current);
       clearTimeout(timer1);
       clearTimeout(timer2);
+      cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
     };
   }, [active, reduceFlashing]);
@@ -156,7 +138,7 @@ export default function StormCanvas({ active, reduceFlashing }: StormCanvasProps
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none z-10"
+      className="absolute inset-0 pointer-events-none z-10 w-full h-full"
       aria-hidden="true"
     />
   );

@@ -1,11 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { playThunderSound } from "@/lib/audio/thunder";
-import { startRainSound } from "@/lib/audio/rain";
-import { startBloodDrone } from "@/lib/audio/drone";
-import { startNeedleSound } from "@/lib/audio/needle";
-import { playGateOpenAudio } from "@/lib/audio/gate";
 
 export type IntroPhase =
   | "idle"       // 0. Pre-screen: Tap to awaken
@@ -66,6 +61,7 @@ export function useIntroTimeline(options?: IntroTimelineOptions) {
     stopAllAudio();
     try {
       sessionStorage.setItem(INTRO_STORAGE_KEY, "true");
+      document.documentElement.classList.add("intro-skipped");
     } catch {}
     setPhase("done");
   }, [stopAllAudio]);
@@ -89,6 +85,7 @@ export function useIntroTimeline(options?: IntroTimelineOptions) {
     } catch {}
 
     if (seen && !forceReplay) {
+      document.documentElement.classList.add("intro-skipped");
       setPhase("done");
     }
   }, [options?.forceReplay]);
@@ -135,13 +132,12 @@ export function useIntroTimeline(options?: IntroTimelineOptions) {
   };
 
   /**
-   * Start sequence upon first interaction
+   * Start sequence upon first interaction: dynamically loads audio synthesizers only when triggered
    */
-  const start = useCallback(() => {
+  const start = useCallback(async () => {
     initAudio();
 
     if (reducedMotion) {
-      // Simplified calm sequence for reduced motion users
       setPhase("tattoo");
       const t1 = setTimeout(() => setPhase("gate"), 4000);
       const t2 = setTimeout(() => {
@@ -150,6 +146,21 @@ export function useIntroTimeline(options?: IntroTimelineOptions) {
       timersRef.current.push(t1, t2);
       return;
     }
+
+    // Lazy load audio synthesizers on demand
+    const [
+      { playThunderSound },
+      { startRainSound },
+      { startBloodDrone },
+      { startNeedleSound },
+      { playGateOpenAudio },
+    ] = await Promise.all([
+      import("@/lib/audio/thunder"),
+      import("@/lib/audio/rain"),
+      import("@/lib/audio/drone"),
+      import("@/lib/audio/needle"),
+      import("@/lib/audio/gate"),
+    ]);
 
     // Step 1: THUNDER (0s - 4s)
     setPhase("thunder");
@@ -160,7 +171,6 @@ export function useIntroTimeline(options?: IntroTimelineOptions) {
       stopRainRef.current = startRainSound(audioCtxRef.current, masterGainRef.current);
     }
 
-    // Camera shake (brief 600ms) unless reduceFlashing is true
     if (!reduceFlashing) {
       setCameraShake(true);
       const shakeTimer = setTimeout(() => setCameraShake(false), 550);

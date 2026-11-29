@@ -4,15 +4,16 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import Button from "@/components/ui/Button";
-import { api } from "@/lib/api";
 import { PROFILE } from "@/data/profile";
-import { Mail, MapPin, CheckCircle2, Globe, Send, Terminal as TerminalIcon } from "lucide-react";
+import { Mail, MapPin, CheckCircle2, Globe, Send, Terminal as TerminalIcon, ExternalLink, Code } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/Icons";
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", hp: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "fallback" | "error">("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+  const [fallbackUrl, setFallbackUrl] = useState("");
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -31,14 +32,35 @@ export default function Contact() {
     }
     setErrors({});
     setStatus("loading");
+
     try {
-      await api.contact.send(form);
-      setStatus("success");
-      setForm({ name: "", email: "", message: "" });
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok && data.success) {
+        setStatus("success");
+        setStatusMessage(data.message || "Thank you for reaching out! Your message was delivered successfully.");
+        setForm({ name: "", email: "", message: "", hp: "" });
+      } else if (data.fallback === "mailto" && data.mailtoUrl) {
+        setStatus("fallback");
+        setStatusMessage(data.message || "Please click below to send via your email client.");
+        setFallbackUrl(data.mailtoUrl);
+      } else {
+        setStatus("error");
+        setStatusMessage(data.error || "Failed to deliver message. Please reach out via email directly.");
+      }
     } catch {
-      // In offline/static mode, gracefully indicate queued message
-      setStatus("success");
-      setForm({ name: "", email: "", message: "" });
+      // In offline/static mode, gracefully provide mailto fallback
+      const mailtoSubject = encodeURIComponent(`Portfolio Message from ${form.name}`);
+      const mailtoBody = encodeURIComponent(`Hi Kishan,\n\n${form.message}\n\nFrom: ${form.name} (${form.email})`);
+      setFallbackUrl(`mailto:${PROFILE.email}?subject=${mailtoSubject}&body=${mailtoBody}`);
+      setStatus("fallback");
+      setStatusMessage("Could not connect to automated service. Click below to launch your email client.");
     }
   };
 
@@ -98,6 +120,12 @@ export default function Contact() {
                     href: PROFILE.linkedin,
                   },
                   {
+                    icon: <Code size={18} />,
+                    label: "LeetCode",
+                    value: "KishanOps",
+                    href: PROFILE.leetcode,
+                  },
+                  {
                     icon: <MapPin size={18} />,
                     label: "Location",
                     value: PROFILE.location,
@@ -115,6 +143,7 @@ export default function Contact() {
                           href={item.href}
                           target={item.href.startsWith("http") ? "_blank" : undefined}
                           rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          aria-label={`Kishan Tiwari on ${item.label}`}
                           className="text-sm font-medium text-slate-200 hover:text-crimson-400 transition-colors truncate block"
                         >
                           {item.value}
@@ -127,11 +156,14 @@ export default function Contact() {
                 ))}
               </div>
 
-              {/* Terminal Hint */}
+              {/* Terminal Hint: hides 'Press ~' on mobile, shows visible touch prompt */}
               <div className="p-3.5 rounded-xl bg-surface-900 border border-white/5 flex items-center gap-2.5 text-xs text-slate-400 font-mono">
                 <TerminalIcon size={16} className="text-crimson-400 shrink-0" />
-                <span>
+                <span className="hidden sm:inline">
                   Tip: Press <kbd className="px-1.5 py-0.5 rounded bg-surface-800 border border-white/10 text-crimson-300">~</kbd> or click the terminal icon to open the interactive CLI.
+                </span>
+                <span className="sm:hidden">
+                  Tip: Tap the terminal button in the bottom-right corner to open the CLI.
                 </span>
               </div>
             </div>
@@ -153,7 +185,7 @@ export default function Contact() {
                     </div>
                     <h3 className="text-2xl font-bold text-slate-100">Message Delivered</h3>
                     <p className="text-sm text-slate-400 max-w-sm mx-auto">
-                      Thank you for reaching out. Kishan will review your message and reply promptly.
+                      {statusMessage}
                     </p>
                     <div className="pt-4">
                       <Button variant="outline" onClick={() => setStatus("idle")}>
@@ -161,17 +193,56 @@ export default function Contact() {
                       </Button>
                     </div>
                   </motion.div>
+                ) : status === "fallback" ? (
+                  <motion.div
+                    key="fallback"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="py-12 text-center space-y-4"
+                  >
+                    <div className="w-16 h-16 rounded-full bg-crimson-950/80 border border-crimson-600 flex items-center justify-center mx-auto text-crimson-400 shadow-glow-crimson">
+                      <Mail size={30} />
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-100">Launch Direct Email</h3>
+                    <p className="text-sm text-slate-400 max-w-md mx-auto">
+                      {statusMessage}
+                    </p>
+                    <div className="pt-4 flex flex-wrap gap-3 justify-center">
+                      <a
+                        href={fallbackUrl}
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-crimson-600 text-white font-semibold text-sm hover:bg-crimson-500 transition-all shadow-glow-crimson min-h-[44px]"
+                      >
+                        <ExternalLink size={16} /> Open Mail Client
+                      </a>
+                      <Button variant="outline" onClick={() => setStatus("idle")}>
+                        Edit Form
+                      </Button>
+                    </div>
+                  </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Honeypot field (hidden from view and screen readers) */}
+                    <div className="hidden" aria-hidden="true">
+                      <input
+                        type="text"
+                        name="hp"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.hp}
+                        onChange={(e) => setForm({ ...form, hp: e.target.value })}
+                      />
+                    </div>
+
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label htmlFor="contact-name" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
                         Your Name
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         placeholder="John Doe"
                         {...field("name")}
-                        className={`w-full bg-surface-900/90 border rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-all ${
+                        className={`w-full min-h-[44px] bg-surface-900/90 border rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-all ${
                           errors.name
                             ? "border-crimson-500 ring-1 ring-crimson-500"
                             : "border-white/10 focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500"
@@ -181,14 +252,15 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label htmlFor="contact-email" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
                         Email Address
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         placeholder="john@example.com"
                         {...field("email")}
-                        className={`w-full bg-surface-900/90 border rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-all ${
+                        className={`w-full min-h-[44px] bg-surface-900/90 border rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-all ${
                           errors.email
                             ? "border-crimson-500 ring-1 ring-crimson-500"
                             : "border-white/10 focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500"
@@ -198,14 +270,15 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                      <label htmlFor="contact-message" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
                         Message
                       </label>
                       <textarea
+                        id="contact-message"
                         rows={4}
                         placeholder="Hello Kishan, I'd like to talk about..."
                         {...field("message")}
-                        className={`w-full bg-surface-900/90 border rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-all resize-none ${
+                        className={`w-full min-h-[100px] bg-surface-900/90 border rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-all resize-none ${
                           errors.message
                             ? "border-crimson-500 ring-1 ring-crimson-500"
                             : "border-white/10 focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500"
@@ -214,10 +287,16 @@ export default function Contact() {
                       {errors.message && <p className="text-xs text-crimson-400 mt-1">{errors.message}</p>}
                     </div>
 
+                    {status === "error" && (
+                      <p className="text-xs text-crimson-400 bg-crimson-950/60 p-3 rounded-lg border border-crimson-800/40">
+                        {statusMessage}
+                      </p>
+                    )}
+
                     <Button
                       type="submit"
                       disabled={status === "loading"}
-                      className="w-full justify-center bg-crimson-600 hover:bg-crimson-500 shadow-glow-crimson py-3 text-sm font-semibold flex items-center gap-2"
+                      className="w-full justify-center bg-crimson-600 hover:bg-crimson-500 shadow-glow-crimson py-3 text-sm font-semibold flex items-center gap-2 min-h-[44px]"
                     >
                       <Send size={15} />
                       {status === "loading" ? "Transmitting..." : "Send Message"}

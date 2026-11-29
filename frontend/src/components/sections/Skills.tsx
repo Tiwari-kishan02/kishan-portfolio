@@ -28,7 +28,7 @@ export default function Skills() {
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-3 tracking-tight">Skills &amp; Technologies</h2>
           <div className="w-16 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700 mb-4" />
           <p className="text-slate-400 text-sm max-w-md mx-auto">
-            Practical skills in full-stack web development, AI integration, backend APIs, and systems engineering.
+            Core programming languages, frameworks, and tools used across my web projects and coursework.
           </p>
         </AnimatedSection>
 

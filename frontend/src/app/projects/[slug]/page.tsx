@@ -4,7 +4,6 @@ import { PROFILE } from "@/data/profile";
 import AegisPage from "../aegis/page";
 import SafetyNetPage from "../safetynet/page";
 import ChittiPage from "../chitti/page";
-import DigitalSaathiPage from "../digital-saathi/page";
 import WumpusSokobanPage from "../wumpus-sokoban-ai/page";
 
 interface Props {
@@ -22,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = PROFILE.projects.find((p) => p.slug === slug);
   if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.title} — ${PROFILE.name}`,
+    title: project.title,
     description: project.tagline,
   };
 }
@@ -37,8 +36,6 @@ export default async function ProjectSlugDispatcher({ params }: Props) {
       return <SafetyNetPage />;
     case "chitti":
       return <ChittiPage />;
-    case "digital-saathi":
-      return <DigitalSaathiPage />;
     case "wumpus-sokoban-ai":
     case "safety-navigation-ai":
       return <WumpusSokobanPage />;

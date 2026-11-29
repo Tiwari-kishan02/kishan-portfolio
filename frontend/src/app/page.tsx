@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
@@ -7,13 +8,8 @@ import LearningJourney from "@/components/sections/LearningJourney";
 import Certifications from "@/components/sections/Certifications";
 import Timeline from "@/components/sections/Timeline";
 import Contact from "@/components/sections/Contact";
-import Terminal from "@/components/ui/Terminal";
-import { SITE_CONFIG } from "@/lib/config";
 
-export const metadata: Metadata = {
-  title: `${SITE_CONFIG.name} | ${SITE_CONFIG.title}`,
-  description: SITE_CONFIG.description,
-};
+const Terminal = dynamic(() => import("@/components/ui/Terminal"));
 
 export default function Home() {
   return (

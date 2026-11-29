@@ -65,10 +65,14 @@ export default function DownloadCvButton({
         <button
           onClick={handleClick}
           disabled={checking}
-          className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-crimson-700/60 bg-surface-900/80 text-slate-200 hover:border-crimson-500 hover:bg-crimson-950/40 text-sm font-semibold transition-all shadow-sm cursor-pointer ${className}`}
+          aria-label="Download CV (PDF)"
+          className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-crimson-700/60 bg-surface-900/60 hover:bg-crimson-950/40 text-slate-200 hover:text-white hover:border-crimson-500 text-sm font-semibold transition-all shadow-sm cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950 active:scale-[0.98] ${className}`}
         >
-          <FileDown size={16} className="text-crimson-400" />
-          <span>{checking ? "Checking document..." : "Download CV"}</span>
+          <Download size={16} className="text-crimson-400" />
+          <span>{checking ? "Checking..." : "Download CV"}</span>
+          <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-crimson-950/80 border border-crimson-700/50 text-crimson-300 font-bold ml-0.5">
+            PDF
+          </span>
         </button>
       )}
 

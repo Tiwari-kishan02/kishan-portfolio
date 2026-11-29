@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { PROFILE } from "@/data/profile";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const alt = `${PROFILE.name} | ${PROFILE.headline}`;
 export const size = {
   width: 1200,

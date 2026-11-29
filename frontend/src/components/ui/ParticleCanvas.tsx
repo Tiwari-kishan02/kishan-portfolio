@@ -3,12 +3,22 @@
 import { useEffect, useRef } from "react";
 
 interface Particle {
-  x: number; y: number; vx: number; vy: number;
-  size: number; opacity: number; color: string;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  opacity: number;
+  color: string;
 }
 
-const COLORS_DARK  = ["rgba(6,165,233,0.8)", "rgba(168,85,247,0.6)", "rgba(255,255,255,0.4)"];
-const COLORS_LIGHT = ["rgba(6,165,233,0.4)", "rgba(168,85,247,0.3)", "rgba(0,0,0,0.2)"];
+// Crimson & black-and-blood-red palette
+const COLORS_CRIMSON = [
+  "rgba(229, 56, 59, 0.75)",
+  "rgba(193, 18, 31, 0.6)",
+  "rgba(255, 255, 255, 0.35)",
+  "rgba(102, 7, 8, 0.5)",
+];
 
 export default function ParticleCanvas({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -20,27 +30,35 @@ export default function ParticleCanvas({ className = "" }: { className?: string 
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isDark = document.documentElement.classList.contains("dark");
-    const palette = isDark ? COLORS_DARK : COLORS_LIGHT;
+    const isMobile = window.innerWidth < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
 
-    let W = 0, H = 0;
+    let W = 0;
+    let H = 0;
+
     const resize = () => {
-      W = canvas.width  = canvas.offsetWidth;
-      H = canvas.height = canvas.offsetHeight;
+      const rect = canvas.getBoundingClientRect();
+      W = rect.width;
+      H = rect.height;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
-    const COUNT = 120;
+    // Optimized particle count: fewer on mobile screens
+    const COUNT = isMobile ? 35 : 85;
     const particles: Particle[] = Array.from({ length: COUNT }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
       size: Math.random() * 2 + 0.5,
-      opacity: Math.random() * 0.5 + 0.1,
-      color: palette[Math.floor(Math.random() * palette.length)],
+      opacity: Math.random() * 0.45 + 0.1,
+      color: COLORS_CRIMSON[Math.floor(Math.random() * COLORS_CRIMSON.length)],
     }));
 
     let rafId = 0;
@@ -48,16 +66,17 @@ export default function ParticleCanvas({ className = "" }: { className?: string 
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
 
-      // Draw connection lines
+      // Connection lines between nearby particles
+      const maxDist = isMobile ? 70 : 95;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 100) {
+          if (dist < maxDist) {
             ctx.save();
-            ctx.globalAlpha = (1 - dist / 100) * 0.08;
-            ctx.strokeStyle = "#06a5e9";
+            ctx.globalAlpha = (1 - dist / maxDist) * 0.07;
+            ctx.strokeStyle = "#e5383b";
             ctx.lineWidth = 0.5;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
@@ -85,10 +104,11 @@ export default function ParticleCanvas({ className = "" }: { className?: string 
         ctx.restore();
       });
 
-      if (!reduced) rafId = requestAnimationFrame(draw);
+      rafId = requestAnimationFrame(draw);
     };
 
     rafId = requestAnimationFrame(draw);
+
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
@@ -98,8 +118,7 @@ export default function ParticleCanvas({ className = "" }: { className?: string 
   return (
     <canvas
       ref={canvasRef}
-      className={`particle-canvas ${className}`}
-      style={{ width: "100%", height: "100%" }}
+      className={`pointer-events-none absolute inset-0 ${className}`}
       aria-hidden="true"
     />
   );

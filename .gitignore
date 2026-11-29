@@ -1,6 +1,8 @@
 # ===== Node / Next.js =====
 node_modules/
+**/node_modules/
 .next/
+**/.next/
 out/
 dist/
 .pnp
@@ -8,21 +10,26 @@ dist/
 .yarn/install-state.gz
 
 # ===== Environment files =====
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.env
+.env*
+!.env.example
+!**/.env.example
+
+# ===== PDF files (ignore copies, track only the public CV) =====
+*.pdf
+**/*.pdf
+* (2).pdf
+!frontend/public/Kishan_Tiwari_CV.pdf
 
 # ===== Python / Backend =====
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
 *.pyo
 *.pyd
 .Python
 .venv/
+**/.venv/
 venv/
 env/
 ENV/

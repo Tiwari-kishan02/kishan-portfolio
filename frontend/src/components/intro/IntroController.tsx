@@ -1,13 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIntroTimeline } from "@/hooks/useIntroTimeline";
-import StormCanvas from "./StormCanvas";
-import BloodRedScene from "./BloodRedScene";
-import TattooName from "./TattooName";
-import IntroStats from "./IntroStats";
-import GateDoors from "./GateDoors";
 import { Volume2, VolumeX, Eye, EyeOff, FastForward } from "lucide-react";
+
+// Lazy load visual scene components so pre-screen renders instantly
+const StormCanvas = dynamic(() => import("./StormCanvas"), { ssr: false });
+const BloodRedScene = dynamic(() => import("./BloodRedScene"), { ssr: false });
+const TattooName = dynamic(() => import("./TattooName"), { ssr: false });
+const IntroStats = dynamic(() => import("./IntroStats"), { ssr: false });
+const GateDoors = dynamic(() => import("./GateDoors"), { ssr: false });
 
 export default function IntroController() {
   const {
@@ -27,6 +30,7 @@ export default function IntroController() {
   return (
     <AnimatePresence>
       <motion.div
+        id="intro-container"
         key="intro-container"
         initial={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -100,23 +104,25 @@ export default function IntroController() {
           <StormCanvas active={phase === "thunder"} reduceFlashing={reduceFlashing} />
         )}
 
-        {/* 2. BLACKOUT -> BLOOD RED SCENE */}
+        {/* 2. BLACKOUT -> BLOOD RED PULSE */}
         {(phase === "blackout" || phase === "tattoo" || phase === "stats") && (
-          <BloodRedScene active={true} />
+          <BloodRedScene
+            active={phase === "blackout" || phase === "tattoo" || phase === "stats"}
+          />
         )}
 
-        {/* 3. TATTOO NAME SCENE */}
+        {/* 3. GOTHIC TATTOO NAME */}
         {(phase === "tattoo" || phase === "stats") && (
           <TattooName active={phase === "tattoo" || phase === "stats"} />
         )}
 
-        {/* 4. STATS COUNT-UP SCENE */}
-        {phase === "stats" && <IntroStats active={true} />}
+        {/* 4. STAT CARDS COUNT-UP */}
+        {phase === "stats" && <IntroStats active={phase === "stats"} />}
 
         {/* 5. 3D IRON GATES SWING OPEN */}
         {phase === "gate" && (
           <GateDoors
-            active={true}
+            active={phase === "gate"}
             reducedMotion={reducedMotion}
             onOpenComplete={skip}
           />

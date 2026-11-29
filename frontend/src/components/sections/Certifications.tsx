@@ -2,7 +2,7 @@
 
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import Button from "@/components/ui/Button";
-import { ExternalLink, Award, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
+import { ExternalLink, Award } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
 export default function Certifications() {
@@ -17,20 +17,19 @@ export default function Certifications() {
 
         <div className="grid md:grid-cols-3 gap-6">
           {PROFILE.certifications.map((cert, index) => {
-            const isAwsGenAI = cert.title.includes("Generative AI");
+            const isAws = cert.issuer.includes("Amazon") || cert.title.includes("AWS");
+            const isJio = cert.issuer.includes("Jio");
+            const hasValidCredentialUrl = Boolean(
+              cert.credentialUrl && cert.credentialUrl !== "#" && cert.credentialUrl.trim().length > 0
+            );
+
             return (
               <AnimatedSection key={cert.title} delay={index * 0.1}>
-                <div
-                  className={`h-full glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group ${
-                    isAwsGenAI
-                      ? "glow-border-crimson border-crimson-600/70 shadow-glow-crimson"
-                      : "border border-white/5 hover:border-crimson-800/40"
-                  }`}
-                >
+                <div className="h-full glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group border border-white/5 hover:border-crimson-800/40">
                   {/* Subtle top accent gradient */}
                   <div
                     className={`absolute top-0 left-0 right-0 h-1 ${
-                      isAwsGenAI
+                      isAws
                         ? "bg-gradient-to-r from-crimson-600 via-crimson-500 to-amber-500"
                         : "bg-gradient-to-r from-crimson-900 to-crimson-700"
                     }`}
@@ -39,21 +38,20 @@ export default function Certifications() {
                   <div>
                     {/* Header: Badge & Status */}
                     <div className="flex items-start justify-between gap-4 mb-5">
-                      {/* AWS-style badge placeholder */}
+                      {/* Institution Badge Placeholder */}
                       <div className="relative">
                         <div
                           className="w-16 h-16 rounded-xl flex flex-col items-center justify-center shadow-lg border border-white/10 relative overflow-hidden"
                           style={{
-                            background: isAwsGenAI
+                            background: isAws
                               ? "linear-gradient(135deg, #232f3e 0%, #131921 50%, #c1121f 100%)"
                               : "linear-gradient(135deg, #1b1b22 0%, #0d0d12 100%)",
                           }}
                         >
-                          <span className="text-[11px] font-black text-amber-400 tracking-wider font-mono">AWS</span>
+                          <span className="text-[11px] font-black text-amber-400 tracking-wider font-mono">
+                            {isAws ? "AWS" : isJio ? "JIO" : "CERT"}
+                          </span>
                           <Award className="text-crimson-400 mt-0.5" size={18} />
-                          {isAwsGenAI && (
-                            <span className="absolute -bottom-1 text-[8px] font-mono text-white/70">GenAI</span>
-                          )}
                         </div>
                       </div>
 
@@ -89,24 +87,30 @@ export default function Certifications() {
                     </div>
                   </div>
 
-                  {/* Button: View Credential */}
-                  <div>
-                    <Button
-                      href={cert.credentialUrl || "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      variant={isAwsGenAI ? "primary" : "outline"}
-                      size="sm"
-                      className={`w-full justify-center text-xs ${
-                        isAwsGenAI
-                          ? "bg-crimson-600 hover:bg-crimson-500 border-none shadow-glow-crimson"
-                          : "border-white/10 hover:border-crimson-700/60 hover:bg-crimson-950/30 text-slate-300"
-                      }`}
-                    >
-                      <ExternalLink size={13} />
-                      View credential
-                    </Button>
-                  </div>
+                  {/* Button: View Credential ONLY if real URL exists */}
+                  {hasValidCredentialUrl ? (
+                    <div>
+                      <Button
+                        href={cert.credentialUrl!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="outline"
+                        size="sm"
+                        className="w-full justify-center text-xs border-white/10 hover:border-crimson-700/60 hover:bg-crimson-950/30 text-slate-300 min-h-[40px]"
+                      >
+                        <ExternalLink size={13} />
+                        View credential
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="pt-2 border-t border-white/5">
+                      <p className="text-[11px] font-mono text-slate-500">
+                        {cert.dateOrStatus.toLowerCase().includes("expected")
+                          ? "Official credential issued upon exam completion"
+                          : "Verification available on request"}
+                      </p>
+                    </div>
+                  )}
                 </div>
               </AnimatedSection>
             );

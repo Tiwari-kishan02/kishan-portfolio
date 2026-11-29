@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/projects/digital-saathi",
+        destination: "/projects",
+        permanent: true,
+      },
+      {
         source: "/:path*",
         has: [
           {

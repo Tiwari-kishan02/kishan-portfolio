@@ -1,23 +1,28 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, ChevronDown, FileDown, ArrowRight } from "lucide-react";
+import { Mail, ChevronDown, ArrowRight, ExternalLink } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/Icons";
 import ParticleCanvas from "@/components/ui/ParticleCanvas";
 import TypewriterText from "@/components/ui/TypewriterText";
-import Button from "@/components/ui/Button";
 import DownloadCvButton from "@/components/ui/DownloadCvButton";
 import { PROFILE } from "@/data/profile";
 
 const stagger = (i: number) => ({
-  initial: { opacity: 0, y: 30 },
+  initial: { opacity: 0, y: 25 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.55, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
 });
 
 export default function Hero() {
+  const liveDemos = [
+    { name: "Aegis", url: "https://aegis.kishantech.me", label: "Women Safety App" },
+    { name: "SafetyNet+", url: "https://safety.kishantech.me", label: "ML Scam Detector" },
+    { name: "Chitti", url: "https://chitti.kishantech.me", label: "AI Security Assistant" },
+  ];
+
   return (
-    <section id="hero" className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20">
+    <section id="hero" className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden pt-20 pb-10">
       {/* Particle canvas background with subtle red tint */}
       <div className="absolute inset-0 z-0">
         <ParticleCanvas className="w-full h-full" />
@@ -33,30 +38,38 @@ export default function Hero() {
         }}
       />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center my-auto">
+      {/* Main Content */}
+      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center my-auto flex flex-col items-center">
         {/* Available badge with crimson pulse */}
         <motion.div
           {...stagger(0)}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass glow-border-crimson mb-8 text-xs font-medium text-slate-300"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass glow-border-crimson mb-6 text-xs font-medium text-slate-300"
         >
           <span className="w-2 h-2 rounded-full bg-crimson-500 animate-pulse shadow-glow-crimson" />
           <span>Available for Software Engineering Roles &amp; Internships</span>
         </motion.div>
 
-        {/* Name */}
+        {/* Full Name */}
         <motion.h1
           {...stagger(1)}
-          className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-4 leading-[1.1]"
+          className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-3 leading-[1.1]"
         >
           <span className="text-slate-100 font-extrabold tracking-tight">Kishan</span>{" "}
           <span className="text-gradient-crimson font-extrabold">Tiwari</span>
         </motion.h1>
 
+        {/* One-Sentence Pitch under Hero Name */}
+        <motion.p
+          {...stagger(1.5)}
+          className="text-base sm:text-lg text-slate-200 font-normal max-w-2xl mx-auto mb-4 leading-relaxed"
+        >
+          {PROFILE.pitch}
+        </motion.p>
+
         {/* Typewriter role */}
         <motion.div
           {...stagger(2)}
-          className="text-xl sm:text-2xl font-mono text-crimson-400 mb-2 h-8 flex items-center justify-center"
+          className="text-lg sm:text-xl font-mono text-crimson-400 mb-2 h-8 flex items-center justify-center"
         >
           <TypewriterText phrases={PROFILE.headlineRoles} />
         </motion.div>
@@ -64,45 +77,79 @@ export default function Hero() {
         {/* Subline */}
         <motion.p
           {...stagger(2.5)}
-          className="text-sm font-mono tracking-widest text-slate-400 uppercase mb-6"
+          className="text-xs sm:text-sm font-mono tracking-widest text-slate-400 uppercase mb-5"
         >
           {PROFILE.subline}
         </motion.p>
 
-        {/* Bio Summary */}
+        {/* Academic context summary */}
         <motion.p
           {...stagger(3)}
-          className="text-slate-300/80 text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed font-light"
+          className="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto mb-8 font-light"
         >
-          B.Sc. IT student at Rajiv Gandhi College, Vashi (University of Mumbai) · Graduating June 2027 · {PROFILE.location}
+          B.Sc. IT at Rajiv Gandhi College, Vashi (University of Mumbai) · Graduating June 2027 · {PROFILE.location}
         </motion.p>
 
-        {/* CTA Buttons */}
+        {/* Action Area: Primary, Secondary, Tertiary Buttons */}
         <motion.div
-          {...stagger(4)}
-          className="flex flex-wrap items-center justify-center gap-3.5 mb-10"
+          {...stagger(3.5)}
+          className="flex flex-wrap items-center justify-center gap-3.5 mb-6"
         >
-          <Button href="/#projects" size="lg" className="shadow-glow-crimson flex items-center gap-2">
-            View Projects
-            <ArrowRight size={16} />
-          </Button>
+          {/* Primary: View Projects with sliding arrow */}
+          <motion.a
+            href="#projects"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            className="group relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-semibold text-sm shadow-glow-crimson transition-all min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950"
+          >
+            <span>View Projects</span>
+            <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+          </motion.a>
+
+          {/* Secondary: Download CV with PDF badge */}
           <DownloadCvButton variant="hero" />
-          <Button
-            href="/#contact"
-            variant="ghost"
-            size="lg"
-            className="text-slate-300 hover:text-white hover:bg-white/5"
+
+          {/* Tertiary: Contact (ghost) */}
+          <motion.a
+            href="#contact"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 text-sm font-medium transition-all min-h-[44px] border border-transparent hover:border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950"
           >
             Contact
-          </Button>
+          </motion.a>
         </motion.div>
 
-        {/* Social links */}
-        <motion.div {...stagger(5)} className="flex items-center justify-center gap-5">
+        {/* Live Demos Quick Chips */}
+        <motion.div
+          {...stagger(4)}
+          className="flex flex-wrap items-center justify-center gap-2 mb-8"
+        >
+          <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 mr-1">
+            Live Demos:
+          </span>
+          {liveDemos.map((demo) => (
+            <a
+              key={demo.name}
+              href={demo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open live demo of ${demo.name} (${demo.label}) in new tab`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-surface-900/80 border border-crimson-900/40 text-slate-300 hover:text-white hover:border-crimson-600/70 hover:bg-crimson-950/40 transition-all shadow-sm min-h-[36px] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-500"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-crimson-500 group-hover:shadow-[0_0_8px_#c1121f]" />
+              <span className="font-semibold text-slate-200">{demo.name}</span>
+              <ExternalLink size={11} className="text-slate-500 group-hover:text-crimson-400 transition-colors" />
+            </a>
+          ))}
+        </motion.div>
+
+        {/* Round Social Icon Buttons with Tooltips & 44px min touch targets */}
+        <motion.div {...stagger(4.5)} className="flex items-center justify-center gap-3">
           {[
-            { href: PROFILE.github, icon: <Github size={20} />, label: "GitHub" },
-            { href: PROFILE.linkedin, icon: <Linkedin size={20} />, label: "LinkedIn" },
-            { href: `mailto:${PROFILE.email}`, icon: <Mail size={20} />, label: "Email" },
+            { href: PROFILE.github, icon: <Github size={18} />, label: "GitHub Profile", tooltip: "GitHub" },
+            { href: PROFILE.linkedin, icon: <Linkedin size={18} />, label: "LinkedIn Profile", tooltip: "LinkedIn" },
+            { href: `mailto:${PROFILE.email}`, icon: <Mail size={18} />, label: "Send Email", tooltip: "Email" },
           ].map((s) => (
             <a
               key={s.label}
@@ -110,7 +157,8 @@ export default function Hero() {
               target={s.href.startsWith("http") ? "_blank" : undefined}
               rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
               aria-label={s.label}
-              className="p-2.5 rounded-lg text-slate-400 hover:text-crimson-400 hover:bg-crimson-950/40 border border-transparent hover:border-crimson-800/40 transition-all"
+              title={s.tooltip}
+              className="w-11 h-11 rounded-full flex items-center justify-center text-slate-400 hover:text-crimson-400 bg-surface-900/80 border border-white/10 hover:border-crimson-700/60 hover:bg-crimson-950/40 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950 active:scale-95"
             >
               {s.icon}
             </a>
@@ -119,7 +167,7 @@ export default function Hero() {
       </div>
 
       {/* Skills Marquee Bar */}
-      <div className="relative z-10 w-full mt-10 mb-16 py-3 border-y border-crimson-900/40 bg-surface-950/70 backdrop-blur-sm overflow-hidden">
+      <div className="relative z-10 w-full mt-10 mb-8 py-3 border-y border-crimson-900/40 bg-surface-950/70 backdrop-blur-sm overflow-hidden">
         <div className="flex w-[200%] animate-marquee select-none">
           <div className="flex shrink-0 items-center gap-8 px-4 text-xs font-mono uppercase tracking-widest text-slate-400">
             {PROFILE.skills.map((s) => s.name).concat(PROFILE.skills.map((s) => s.name)).map((skill, idx) => (
@@ -132,15 +180,15 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Icon-Only Scroll Indicator (fixed stray link text) */}
       <motion.a
-        href="/#about"
-        aria-label="Scroll to About"
-        className="relative z-10 text-slate-500 hover:text-crimson-400 transition-colors pb-6"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity }}
+        href="#about"
+        aria-label="Scroll to About section"
+        className="relative z-10 text-slate-500 hover:text-crimson-400 transition-colors p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-500 rounded-full"
+        animate={{ y: [0, 6, 0] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
       >
-        <ChevronDown size={24} />
+        <ChevronDown size={22} />
       </motion.a>
     </section>
   );

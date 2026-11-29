@@ -14,14 +14,15 @@ const COMMANDS: Record<string, () => string[]> = {
     "Available commands:",
     "  about        — Full developer bio and university background",
     "  skills       — Technical proficiencies & categories",
-    "  projects     — List all 5 portfolio projects & live links",
+    "  projects     — List all 4 portfolio projects & live links",
     "  aegis        — Deep dive: Aegis women-safety app",
     "  safetynet    — Deep dive: SafetyNet+ ML cybersecurity app",
     "  chitti       — Deep dive: Chitti AI security assistant",
+    "  wumpus       — Deep dive: Wumpus World & Sokoban AI Game",
     "  learning     — DSA in C++ & AWS cloud learning journey",
     "  certs        — AWS & AI certifications",
     "  experience   — Professional experience at MIST IT Services",
-    "  contact      — Email, LinkedIn, GitHub, domain",
+    "  contact      — Email, LinkedIn, GitHub, LeetCode, domain",
     "  clear        — Clear the terminal buffer",
     "  help         — Display this manual",
   ],
@@ -37,50 +38,67 @@ const COMMANDS: Record<string, () => string[]> = {
     "└─────────────────────────────────────────────────────────────┘",
   ],
   skills: () => [
-    "Skills & Proficiencies (from profile):",
+    "Skills & Technologies (from profile):",
     ...PROFILE.skills.map(
-      (s) => `  [${s.status.padEnd(12)}] ${s.name} (${s.category})`
+      (s) => `  • ${s.name.padEnd(26)} (${s.category})${s.status === "Learning" ? " [Learning]" : ""}`
     ),
   ],
   projects: () => [
     "Projects:",
     ...PROFILE.projects.map(
-      (p) => `  • ${p.title.padEnd(24)} [${p.status}] -> ${p.liveUrl || "(Not hosted yet - GitHub only)"}`
+      (p) => `  • ${p.title.padEnd(28)} [${p.status}] -> ${p.liveUrl || "(Live demo not available / GitHub)"}`
     ),
     "",
-    "Tip: Type 'aegis', 'safetynet' or 'chitti' for detailed specs.",
+    "Tip: Type 'aegis', 'safetynet', 'chitti' or 'wumpus' for detailed specs.",
   ],
   aegis: () => [
-    "Project: Aegis (Signature Women-Safety App)",
+    "Project: Aegis (Full-Stack Women Safety Web Application)",
     "─────────────────────────────────────────────────────────",
-    "• Direct emergency response system with email authentication",
-    "• One-tap high-visibility triggers: Cab, Police, Ambulance",
-    "• Automatically broadcasts user GPS coordinates to nearest station",
-    "• Tech: Python, Flask, JavaScript, Geolocation API, SQLite",
+    "• Built a safety web app with email login and one-tap access to Cab, Police and Ambulance.",
+    "• Shares the user's live location with the nearest police station when an emergency is triggered.",
+    "• Tags: Email Login, Live Location",
     "• Live: https://aegis.kishantech.me",
   ],
   safetynet: () => [
     "Project: SafetyNet+",
     "─────────────────────────────────────────────────────────",
-    "• Machine learning cybersecurity web application",
-    "• Classifies spam text and phishing URLs in real-time",
-    "• Tech: Flask, Scikit-learn, NLP heuristics, JavaScript",
+    "• Built a Flask web application that checks scam numbers/accounts and detects fake OTP messages.",
+    "• Trained and integrated Scikit-learn models for spam and fraud text classification.",
+    "• Tech: Python, Flask, Scikit-learn, HTML, CSS, JavaScript",
     "• Live: https://safety.kishantech.me",
   ],
   chitti: () => [
     "Project: Chitti (AI Security Assistant)",
     "─────────────────────────────────────────────────────────",
-    "• Asynchronous threat evaluation FastAPI microservice",
-    "• Phishing URL detection model, containerized with Docker",
-    "• Automated GitHub Actions CI/CD deployed on AWS",
+    "• Building an AI security assistant that detects phishing URLs using an ML model with FastAPI.",
+    "• Next phase: containerizing with Docker and CI/CD automation on AWS.",
+    "• Tech: Python, FastAPI, Machine Learning, Docker, CI/CD, AWS",
     "• Live: https://chitti.kishantech.me",
+  ],
+  wumpus: () => [
+    "Project: Wumpus World & Sokoban AI Game",
+    "─────────────────────────────────────────────────────────",
+    "• AI game combining Sokoban puzzles and Wumpus World deduction.",
+    "• Indian mythology theme with search and logic reasoning.",
+    "• Tech: Python, Flask, HTML, CSS, JavaScript, Git & GitHub",
+    "• GitHub: https://github.com/Tiwari-kishan02/Safety-Navigation-AI",
+    "• Status: Not hosted yet (Live demo coming soon)",
+  ],
+  game: () => [
+    "Project: Wumpus World & Sokoban AI Game",
+    "─────────────────────────────────────────────────────────",
+    "• AI game combining Sokoban puzzles and Wumpus World deduction.",
+    "• Indian mythology theme with search and logic reasoning.",
+    "• Tech: Python, Flask, HTML, CSS, JavaScript, Git & GitHub",
+    "• GitHub: https://github.com/Tiwari-kishan02/Safety-Navigation-AI",
+    "• Status: Not hosted yet (Live demo coming soon)",
   ],
   learning: () => [
     `Learning Journey (DSA in ${PROFILE.learningJourney.dsaLanguage}):`,
-    `  Total Solved: ${PROFILE.learningJourney.dsaSolvedReal} LeetCode problems solved`,
-    ...PROFILE.learningJourney.dsaTopics.map(
-      (t) => `  • ${t.name.padEnd(22)} [${t.status.padEnd(11)}] ${t.solved}/${t.total} (est.)`
-    ),
+    `  Total Solved: ${PROFILE.learningJourney.dsaSolvedReal} LeetCode problems solved (${PROFILE.learningJourney.dsaLanguage})`,
+    ...(PROFILE.learningJourney.dsaTopics && PROFILE.learningJourney.dsaTopics.length > 0
+      ? PROFILE.learningJourney.dsaTopics.map((t) => `  • ${t.name.padEnd(22)} [${t.status.padEnd(11)}] ${t.solved}/${t.total}`)
+      : ["  • Core practice: Arrays, Strings, Linked Lists, Trees, Graphs, Sorting & Searching"]),
     "",
     "Cloud & DevOps Roadmap:",
     `  Done/Using:  ${PROFILE.learningJourney.cloudDevops.doneUsing.items.join(" · ")}`,
@@ -103,6 +121,7 @@ const COMMANDS: Record<string, () => string[]> = {
     `Email:    ${PROFILE.email}`,
     `GitHub:   ${PROFILE.github}`,
     `LinkedIn: ${PROFILE.linkedin}`,
+    `LeetCode: ${PROFILE.leetcode}`,
     `Domain:   https://${PROFILE.domain}`,
   ],
 };

@@ -24,7 +24,7 @@ export interface Skill {
   id: number;
   name: string;
   category: string;
-  status: "Proficient" | "Intermediate" | "Basic" | "Learning";
+  status?: "Learning";
   icon?: string;
   sort_order: number;
 }

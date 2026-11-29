@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, ArrowUp } from "lucide-react";
+import { Mail, ArrowUp, Code } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/Icons";
 import DownloadCvButton from "@/components/ui/DownloadCvButton";
 import { PROFILE } from "@/data/profile";
@@ -22,12 +22,8 @@ export default function Footer() {
               </div>
               <span className="font-bold text-slate-100">{PROFILE.name}</span>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed font-light">
-              {PROFILE.summary}
-              <br />
-              <span className="text-crimson-400/90 font-mono mt-2 inline-block">
-                {PROFILE.headline} · {PROFILE.subline}
-              </span>
+            <p className="text-xs text-slate-400 font-mono">
+              {PROFILE.name} · {PROFILE.headline}
             </p>
           </div>
 
@@ -68,6 +64,7 @@ export default function Footer() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Kishan Tiwari on GitHub"
                 className="flex items-center gap-2 text-slate-400 hover:text-crimson-300 transition-colors"
               >
                 <Github size={14} className="text-crimson-400" />
@@ -77,13 +74,25 @@ export default function Footer() {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Kishan Tiwari on LinkedIn"
                 className="flex items-center gap-2 text-slate-400 hover:text-crimson-300 transition-colors"
               >
                 <Linkedin size={14} className="text-crimson-400" />
                 <span>LinkedIn (kishan-tiwari)</span>
               </a>
               <a
+                href={PROFILE.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Kishan Tiwari on LeetCode"
+                className="flex items-center gap-2 text-slate-400 hover:text-crimson-300 transition-colors"
+              >
+                <Code size={14} className="text-crimson-400" />
+                <span>LeetCode (KishanOps)</span>
+              </a>
+              <a
                 href={`mailto:${PROFILE.email}`}
+                aria-label={`Send email to ${PROFILE.email}`}
                 className="flex items-center gap-2 text-slate-400 hover:text-crimson-300 transition-colors"
               >
                 <Mail size={14} className="text-crimson-400" />
