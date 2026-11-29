@@ -180,12 +180,9 @@ export default function LearningJourney() {
                   })}
                 </div>
               ) : (
-                <div className="p-6 rounded-xl bg-surface-950/50 border border-crimson-950/50 text-center space-y-2">
-                  <p className="text-sm text-slate-300">
-                    Actively practicing C++ problem solving on LeetCode covering fundamental data structures, pointer mechanics, and time/space complexity analysis.
-                  </p>
-                  <p className="text-xs font-mono text-slate-500">
-                    Verified milestone: 50 problems solved in C++
+                <div className="p-6 rounded-xl bg-surface-950/50 border border-crimson-950/50 text-center">
+                  <p className="text-xs font-mono text-slate-400">
+                    50 problems solved in C++
                   </p>
                 </div>
               )}

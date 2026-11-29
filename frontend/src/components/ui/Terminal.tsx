@@ -213,15 +213,31 @@ export default function Terminal() {
 
   return (
     <>
-      {/* Floating launcher button */}
-      <button
-        onClick={() => setOpen(true)}
-        aria-label="Open Interactive Terminal"
-        className="fixed bottom-6 right-6 z-[400] w-12 h-12 rounded-xl bg-surface-950 border border-crimson-600/70 text-crimson-400 flex items-center justify-center shadow-glow-crimson hover:scale-105 hover:bg-crimson-950/40 transition-all group"
-      >
-        <TermIcon size={20} className="group-hover:text-white transition-colors" />
-        <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-crimson-500 animate-pulse" />
-      </button>
+      {/* Floating launcher button with mutually exclusive responsive tips */}
+      <div className="fixed bottom-6 right-6 z-[400] flex items-center gap-2 group">
+        {/* Desktop tip: visible only on desktop (md+) */}
+        <span
+          className="hidden md:inline-flex items-center px-3 py-1.5 rounded-lg bg-surface-950/95 border border-crimson-900/50 text-[11px] font-mono text-slate-400 shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none select-none"
+        >
+          Press ~ to toggle terminal
+        </span>
+
+        {/* Touch device tip: visible only on touch devices / small screens (<md) */}
+        <span
+          className="inline-flex md:hidden items-center px-2.5 py-1 rounded-lg bg-surface-950/95 border border-crimson-900/50 text-[10px] font-mono text-slate-400 shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none select-none"
+        >
+          Tap the terminal button to open
+        </span>
+
+        <button
+          onClick={() => setOpen(true)}
+          aria-label="Open Interactive Terminal"
+          className="relative w-12 h-12 rounded-xl bg-surface-950 border border-crimson-600/70 text-crimson-400 flex items-center justify-center shadow-glow-crimson hover:scale-105 hover:bg-crimson-950/40 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-500"
+        >
+          <TermIcon size={20} className="group-hover:text-white transition-colors" />
+          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-crimson-500 animate-pulse" />
+        </button>
+      </div>
 
       {/* Terminal Modal */}
       <AnimatePresence>

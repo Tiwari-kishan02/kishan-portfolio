@@ -1,11 +1,34 @@
 "use client";
 
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import Button from "@/components/ui/Button";
-import { ExternalLink, Award } from "lucide-react";
-import { PROFILE } from "@/data/profile";
+import { ExternalLink, Award, Eye } from "lucide-react";
+import { PROFILE, type ProofImageItem } from "@/data/profile";
+
+// Dynamically load the certificate lightbox modal only when opened
+const CertificateLightbox = dynamic(
+  () => import("@/components/ui/CertificateLightbox"),
+  { ssr: false }
+);
+
+interface ActiveProofState {
+  items: ProofImageItem[];
+  title: string;
+}
 
 export default function Certifications() {
+  const [activeProof, setActiveProof] = useState<ActiveProofState | null>(null);
+
+  const handleOpenProof = (items: ProofImageItem[], title: string) => {
+    setActiveProof({ items, title });
+  };
+
+  const handleCloseProof = () => {
+    setActiveProof(null);
+  };
+
   return (
     <section id="certifications" className="py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
@@ -22,6 +45,7 @@ export default function Certifications() {
             const hasValidCredentialUrl = Boolean(
               cert.credentialUrl && cert.credentialUrl !== "#" && cert.credentialUrl.trim().length > 0
             );
+            const hasProofImages = Boolean(cert.proofImages && cert.proofImages.length > 0);
 
             return (
               <AnimatedSection key={cert.title} delay={index * 0.1}>
@@ -73,21 +97,27 @@ export default function Certifications() {
                     </h3>
                     <p className="text-xs text-slate-400 font-mono mb-2">{cert.issuer}</p>
 
-                    {/* Timeline or Credential ID */}
+                    {/* Timeline & Credentials / Badge IDs */}
                     <div className="space-y-1 mb-6 text-xs text-slate-400">
                       <p>
                         Status: <span className="text-slate-200 font-medium">{cert.dateOrStatus}</span>
                       </p>
                       {cert.credentialId && (
                         <p className="font-mono text-[11px] text-slate-400">
-                          Credential ID:{" "}
+                          {cert.badgeId ? "Certificate ID" : "Credential ID"}:{" "}
                           <span className="text-crimson-400 font-semibold">{cert.credentialId}</span>
+                        </p>
+                      )}
+                      {cert.badgeId && (
+                        <p className="font-mono text-[11px] text-slate-400">
+                          Badge ID:{" "}
+                          <span className="text-crimson-400 font-semibold">{cert.badgeId}</span>
                         </p>
                       )}
                     </div>
                   </div>
 
-                  {/* Button: View Credential ONLY if real URL exists */}
+                  {/* Actions / Verification */}
                   {hasValidCredentialUrl ? (
                     <div>
                       <Button
@@ -102,13 +132,26 @@ export default function Certifications() {
                         View credential
                       </Button>
                     </div>
+                  ) : hasProofImages ? (
+                    <div>
+                      <Button
+                        type="button"
+                        onClick={() => handleOpenProof(cert.proofImages!, cert.title)}
+                        variant="outline"
+                        size="sm"
+                        className="w-full justify-center text-xs border-white/10 hover:border-crimson-700/60 hover:bg-crimson-950/30 text-slate-300 min-h-[40px]"
+                      >
+                        <Eye size={13} />
+                        View certificate
+                      </Button>
+                    </div>
                   ) : (
                     <div className="pt-2 border-t border-white/5">
-                      <p className="text-[11px] font-mono text-slate-500">
-                        {cert.dateOrStatus.toLowerCase().includes("expected")
-                          ? "Official credential issued upon exam completion"
-                          : "Verification available on request"}
-                      </p>
+                      {cert.dateOrStatus.toLowerCase().includes("expected") && (
+                        <p className="text-[11px] font-mono text-slate-500">
+                          Official credential issued upon exam completion
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
@@ -117,6 +160,16 @@ export default function Certifications() {
           })}
         </div>
       </div>
+
+      {/* Accessible Dynamic Lightbox Modal (loaded via next/dynamic only when opened) */}
+      {activeProof && (
+        <CertificateLightbox
+          isOpen={Boolean(activeProof)}
+          onClose={handleCloseProof}
+          items={activeProof.items}
+          title={activeProof.title}
+        />
+      )}
     </section>
   );
 }

@@ -55,12 +55,24 @@ export interface CloudDevopsRoadmap {
   };
 }
 
+export interface ProofImageItem {
+  src: string;
+  alt: string;
+  label: string;
+  width: number;
+  height: number;
+}
+
 export interface CertificationItem {
   title: string;
   issuer: string;
   dateOrStatus: string;
   credentialId?: string;
+  badgeId?: string;
   credentialUrl?: string;
+  certificateImage?: string;
+  certificateAlt?: string;
+  proofImages?: ProofImageItem[];
   badge: string;
 }
 
@@ -348,8 +360,25 @@ export const PROFILE: ProfileData = {
       issuer: "Jio Institute / JioPC",
       dateOrStatus: "August 2026",
       credentialId: "gcsGBE8rBWDf",
+      badgeId: "KsPda50u9jWm",
       badge: "Jio Institute", // No stray AWS tag
-      // credentialUrl omitted: no dead "#" link
+      proofImages: [
+        {
+          label: "Certificate",
+          src: "/certificates/jio-ai-classroom.webp",
+          alt: "AI Classroom Foundation Course certificate awarded to Kishan Tiwari, Jio Institute / JioPC, August 2026",
+          width: 1177,
+          height: 792,
+        },
+        {
+          label: "Digital badge",
+          src: "/certificates/jio-ai-badge.webp",
+          alt: "Jio AI Classroom AI Foundation Course digital badge completed by Kishan Tiwari",
+          width: 765,
+          height: 773,
+        },
+      ],
+      credentialUrl: "", // Optional, left empty
     },
   ],
 

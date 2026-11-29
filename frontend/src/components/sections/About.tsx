@@ -72,7 +72,7 @@ export default function About() {
                 <Languages size={15} />
                 <span className="text-xs font-mono uppercase tracking-wider text-slate-300">Spoken Languages</span>
               </div>
-              <p className="text-xs font-mono text-slate-300 mb-2">English, Hindi, Marathi (Basic)</p>
+              <span className="sr-only">English, Hindi, Marathi (Basic)</span>
               <div className="flex flex-wrap gap-2 text-xs">
                 {PROFILE.spokenLanguages.map((lang, idx) => (
                   <span
