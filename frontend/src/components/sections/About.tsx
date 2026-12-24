@@ -1,6 +1,7 @@
 "use client";
 
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { Mail, MapPin, GraduationCap, Code2, Terminal as TerminalIcon, Calendar, Languages } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/Icons";
 import { PROFILE } from "@/data/profile";
@@ -22,11 +23,7 @@ export default function About() {
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <AnimatedSection className="text-center mb-16">
-          <p className="text-xs font-mono uppercase tracking-widest text-crimson-400 mb-2">Introduction</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-3 tracking-tight">About Me</h2>
-          <div className="w-16 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700" />
-        </AnimatedSection>
+        <SectionHeading eyebrow="Introduction" title="About Me" className="mb-16" />
 
         <div className="grid md:grid-cols-12 gap-12 items-start">
           {/* Left: Avatar + Social links (md:col-span-4) */}

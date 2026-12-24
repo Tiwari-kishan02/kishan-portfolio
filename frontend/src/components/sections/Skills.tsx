@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import SectionHeading from "@/components/ui/SectionHeading";
 import SkillCard from "@/components/ui/SkillCard";
 import { SKILLS } from "@/content/skills";
 
@@ -23,14 +24,12 @@ export default function Skills() {
   return (
     <section id="skills" className="py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
-        <AnimatedSection className="text-center mb-12">
-          <p className="text-xs font-mono uppercase tracking-widest text-crimson-400 mb-2">Technical Toolkit</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-3 tracking-tight">Skills &amp; Technologies</h2>
-          <div className="w-16 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700 mb-4" />
-          <p className="text-slate-400 text-sm max-w-md mx-auto">
-            Core programming languages, frameworks, and tools used across my web projects and coursework.
-          </p>
-        </AnimatedSection>
+        <SectionHeading
+          eyebrow="Technical Toolkit"
+          title="Skills & Technologies"
+          subtitle="Core programming languages, frameworks, and tools used across my web projects and coursework."
+          className="mb-12"
+        />
 
         {/* Filter tabs */}
         <AnimatedSection delay={0.1} className="flex flex-wrap justify-center gap-2 mb-10">

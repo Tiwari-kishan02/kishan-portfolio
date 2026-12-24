@@ -97,7 +97,7 @@ export default function Navbar() {
               KT
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-sm tracking-tight text-slate-100 group-hover:text-crimson-300 transition-colors">
+              <span className="font-display font-bold text-base tracking-[-0.02em] text-[#f5f5f7] group-hover:text-crimson-400 transition-colors leading-tight">
                 {PROFILE.name}
               </span>
               <span className="text-[10px] font-mono text-slate-400 hidden sm:inline">
@@ -112,7 +112,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-white hover:bg-white/5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-500"
+                className="px-3 py-1.5 rounded-lg text-[13px] font-display font-semibold tracking-wide text-slate-300 hover:text-white hover:bg-white/5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-500"
               >
                 {link.label}
               </Link>

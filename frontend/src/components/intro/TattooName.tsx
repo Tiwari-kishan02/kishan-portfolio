@@ -124,7 +124,7 @@ export default function TattooName({
                 opacity: { duration: 0.6, delay: filled ? 0.2 : 0 },
               }}
               style={{
-                fontFamily: "var(--font-display), 'Pirata One', Georgia, serif",
+                fontFamily: "var(--font-display), system-ui, sans-serif",
                 fontSize: "96px",
                 fontWeight: 800,
                 letterSpacing: "-0.02em",
@@ -152,7 +152,7 @@ export default function TattooName({
                 opacity: { duration: 0.6, delay: filled ? 0.2 : 0 },
               }}
               style={{
-                fontFamily: "var(--font-display), 'Pirata One', Georgia, serif",
+                fontFamily: "var(--font-display), system-ui, sans-serif",
                 fontSize: "96px",
                 fontWeight: 800,
                 letterSpacing: "-0.02em",
@@ -174,7 +174,7 @@ export default function TattooName({
               animate={{ opacity: filled ? 1 : 0 }}
               transition={{ duration: 0.85, ease: "easeOut" }}
               style={{
-                fontFamily: "var(--font-display), 'Pirata One', Georgia, serif",
+                fontFamily: "var(--font-display), system-ui, sans-serif",
                 fontSize: "96px",
                 fontWeight: 800,
                 letterSpacing: "-0.02em",
@@ -197,7 +197,7 @@ export default function TattooName({
               animate={{ opacity: filled ? 1 : 0 }}
               transition={{ duration: 0.85, delay: reducedMotion ? 0 : 0.15, ease: "easeOut" }}
               style={{
-                fontFamily: "var(--font-display), 'Pirata One', Georgia, serif",
+                fontFamily: "var(--font-display), system-ui, sans-serif",
                 fontSize: "96px",
                 fontWeight: 800,
                 letterSpacing: "-0.02em",

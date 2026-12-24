@@ -3,18 +3,16 @@
 
 /* ── Custom Theme Properties ──────────────────────────────────────────────── */
 :root {
-  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
-  --font-jetbrains-mono: "JetBrains Mono", "Fira Code", monospace;
-
   /* Black and Blood-Red Theme */
   --bg-primary: #050505;
   --bg-secondary: #0a0a0d;
   --text-primary: #f5f5f7;
-  --text-secondary: #9e9ea7;
+  --text-secondary: #b5b5bf;
   --border-subtle: #1c1516;
   --border-crimson: #660708;
   --accent-crimson: #c1121f;
   --accent-bright: #e5383b;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark, :root {
@@ -215,8 +213,53 @@ html.intro-skipped #intro-container {
   contain-intrinsic-size: 1px 700px;
 }
 
+/* ── Occasional Hero Name Shine ───────────────────────────────────────────── */
+@keyframes heroShine {
+  0%, 72% {
+    transform: translateX(-130%) skewX(-18deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.45;
+  }
+  92% {
+    transform: translateX(230%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.hero-shine-sweep {
+  position: absolute;
+  inset: -4px 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 245, 245, 0.42) 50%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  animation: heroShine 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ── Stronger Accessible Grey Text Contrast on Near-Black ────────────────── */
+.text-slate-400 {
+  color: #b4bac6;
+}
+.text-slate-500 {
+  color: #9aa3b2;
+}
+
 /* ── Reduced Motion ───────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  .hero-shine-sweep {
+    display: none;
+  }
   *,
   *::before,
   *::after {

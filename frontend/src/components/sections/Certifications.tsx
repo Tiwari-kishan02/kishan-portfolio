@@ -3,6 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { ExternalLink, Award, Eye } from "lucide-react";
 import { PROFILE, type ProofImageItem } from "@/data/profile";
@@ -32,11 +33,7 @@ export default function Certifications() {
   return (
     <section id="certifications" className="py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
-        <AnimatedSection className="text-center mb-14">
-          <p className="text-xs font-mono uppercase tracking-widest text-crimson-400 mb-2">Credentials &amp; Verification</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-3 tracking-tight">Certifications</h2>
-          <div className="w-16 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700" />
-        </AnimatedSection>
+        <SectionHeading eyebrow="Credentials & Verification" title="Certifications" className="mb-14" />
 
         <div className="grid md:grid-cols-3 gap-6">
           {PROFILE.certifications.map((cert, index) => {

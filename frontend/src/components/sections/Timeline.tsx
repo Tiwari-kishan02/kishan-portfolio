@@ -1,6 +1,7 @@
 "use client";
 
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { Briefcase, Calendar, MapPin, CheckCircle2 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
@@ -10,11 +11,7 @@ export default function Timeline() {
   return (
     <section id="experience" className="py-24 px-6 relative">
       <div className="max-w-4xl mx-auto">
-        <AnimatedSection className="text-center mb-16">
-          <p className="text-xs font-mono uppercase tracking-widest text-crimson-400 mb-2">Professional Background</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-3 tracking-tight">Work Experience</h2>
-          <div className="w-16 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700" />
-        </AnimatedSection>
+        <SectionHeading eyebrow="Professional Background" title="Work Experience" className="mb-16" />
 
         {/* Experience Timeline */}
         <div className="relative">

@@ -4,6 +4,7 @@ import { useState, useRef, MouseEvent, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { PROFILE, ProjectItem } from "@/data/profile";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { Github } from "@/components/ui/Icons";
@@ -256,18 +257,12 @@ export default function Projects() {
   return (
     <section id="projects" className="py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
-        <AnimatedSection className="text-center mb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-crimson-500 mb-2 inline-block">
-            Production &amp; Applied Engineering
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-3">
-            Projects Portfolio
-          </h2>
-          <div className="w-20 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 to-crimson-400 mb-4 shadow-glow-crimson" />
-          <p className="text-slate-400 text-sm max-w-lg mx-auto leading-relaxed">
-            Full-stack web applications, machine-learning security classifiers, AI assistants, and AI search games.
-          </p>
-        </AnimatedSection>
+        <SectionHeading
+          eyebrow="Production & Applied Engineering"
+          title="Projects"
+          subtitle="Full-stack web applications, machine-learning security classifiers, AI assistants, and AI search games."
+          className="mb-12"
+        />
 
         {/* Filter Bar with Horizontal Scrolling on Mobile */}
         <AnimatedSection delay={0.1} className="mb-12">

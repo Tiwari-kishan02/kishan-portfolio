@@ -72,7 +72,7 @@ export default function CustomCursor() {
       <div
         ref={dotRef}
         className="cursor-dot"
-        style={{ background: isHovering ? "#a855f7" : "#06a5e9" }}
+        style={{ background: isHovering ? "#e5383b" : "#c1121f" }}
         aria-hidden="true"
       />
       <div
@@ -81,7 +81,7 @@ export default function CustomCursor() {
         style={{
           width: isHovering ? "56px" : "36px",
           height: isHovering ? "56px" : "36px",
-          borderColor: isHovering ? "rgba(168,85,247,0.6)" : "rgba(6,165,233,0.5)",
+          borderColor: isHovering ? "rgba(229,56,59,0.75)" : "rgba(193,18,31,0.5)",
           transition: "width 0.3s ease, height 0.3s ease, border-color 0.3s ease",
         }}
         aria-hidden="true"

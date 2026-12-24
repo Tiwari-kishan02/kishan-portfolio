@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import AnimatedSection from "@/components/ui/AnimatedSection";
+import SectionHeading from "@/components/ui/SectionHeading";
 import ProgressBar from "@/components/ui/ProgressBar";
 import { BookOpen, Cloud, CheckCircle2, Clock, ArrowRight, ShieldCheck, Cpu, ExternalLink } from "lucide-react";
 import { PROFILE } from "@/data/profile";
@@ -23,14 +23,12 @@ export default function LearningJourney() {
       />
 
       <div className="max-w-5xl mx-auto relative z-10">
-        <AnimatedSection className="text-center mb-10">
-          <p className="text-xs font-mono uppercase tracking-widest text-crimson-400 mb-2">Technical Growth</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-3 tracking-tight">Learning Journey</h2>
-          <div className="w-16 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700 mb-4" />
-          <p className="text-slate-400 text-sm max-w-lg mx-auto">
-            Transparent tracking of problem-solving practice in {dsaLanguage} and my hands-on cloud learning pathway.
-          </p>
-        </AnimatedSection>
+        <SectionHeading
+          eyebrow="Technical Growth"
+          title="Learning Journey"
+          subtitle={`Transparent tracking of problem-solving practice in ${dsaLanguage} and my hands-on cloud learning pathway.`}
+          className="mb-10"
+        />
 
         {/* Two-Tab Switcher */}
         <div className="flex justify-center mb-10">
