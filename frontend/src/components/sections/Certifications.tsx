@@ -147,7 +147,8 @@ export default function Certifications() {
                     </div>
                   ) : (
                     <div className="pt-2 border-t border-white/5">
-                      {cert.dateOrStatus.toLowerCase().includes("expected") && (
+                      {(cert.dateOrStatus.toLowerCase().includes("expected") ||
+                        cert.dateOrStatus.toLowerCase().includes("preparation")) && (
                         <p className="text-[11px] font-mono text-slate-500">
                           Official credential issued upon exam completion
                         </p>

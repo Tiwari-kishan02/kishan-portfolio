@@ -11,7 +11,7 @@ import GateIntro from "@/components/intro/GateIntro";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_CONFIG.url;
 const siteTitle = "Kishan Tiwari | Aspiring Full-Stack Software Engineer";
 const siteDescription =
-  "B.Sc. IT student building full-stack web apps with Python, Flask and FastAPI. Projects: Aegis, SafetyNet+, Chitti. Open to internships.";
+  "B.Sc. IT student building Python web apps and security tools with Flask and FastAPI. Projects: PipeGuard, SafetyNet+, Chitti. Open to internships.";
 
 export const metadata: Metadata = {
   title: { default: siteTitle, template: "%s | Kishan Tiwari" },
@@ -68,9 +68,12 @@ const personSchema = {
     "Python",
     "Flask",
     "FastAPI",
+    "PostgreSQL",
+    "HTMX",
     "JavaScript",
     "AWS",
     "Full-Stack Web Development",
+    "Phishing Detection",
     "Machine Learning Integration",
     "Data Structures & Algorithms in C++",
   ],

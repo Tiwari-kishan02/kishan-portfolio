@@ -15,11 +15,13 @@ const stagger = (i: number) => ({
 });
 
 export default function Hero() {
-  const liveDemos = [
-    { name: "Aegis", url: "https://aegis.kishantech.me", label: "Women Safety App" },
-    { name: "SafetyNet+", url: "https://safety.kishantech.me", label: "ML Scam Detector" },
-    { name: "Chitti", url: "https://chitti.kishantech.me", label: "AI Security Assistant" },
-  ];
+  const liveDemos = PROFILE.projects
+    .filter((p) => Boolean(p.liveUrl && p.liveUrl.trim().length > 0))
+    .map((p) => ({
+      name: p.title,
+      url: p.liveUrl!,
+      label: p.tagline,
+    }));
 
   return (
     <section id="hero" className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden pt-20 pb-10">

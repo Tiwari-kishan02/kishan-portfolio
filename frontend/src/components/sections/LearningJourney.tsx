@@ -243,7 +243,7 @@ export default function LearningJourney() {
                           {cloudDevops.inProgress.title}
                         </h3>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-crimson-600/50 text-crimson-200 border border-crimson-500/50">
-                          Target: {cloudDevops.inProgress.target}
+                          {cloudDevops.inProgress.target}
                         </span>
                       </div>
                       <p className="text-xs text-slate-300 mt-0.5">

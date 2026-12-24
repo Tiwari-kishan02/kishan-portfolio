@@ -325,12 +325,25 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Fourth Project: AI Search & Reasoning Game */}
+              {/* Additional existing projects */}
               {moreProjects.length > 0 && (
-                <div className="max-w-xl mx-auto pt-2">
-                  {moreProjects.map((project, idx) => (
-                    <TiltProjectCard key={project.slug} project={project} index={idx + 3} isCompact={true} />
-                  ))}
+                <div className="pt-4">
+                  <div className="flex items-center gap-2 mb-6">
+                    <span className="w-2 h-2 rounded-full bg-crimson-800" />
+                    <h3 className="text-sm font-mono uppercase tracking-widest text-slate-400">
+                      Additional Projects
+                    </h3>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    {moreProjects.map((project, idx) => (
+                      <TiltProjectCard
+                        key={project.slug}
+                        project={project}
+                        index={idx + featuredProjects.length}
+                        isCompact={true}
+                      />
+                    ))}
+                  </div>
                 </div>
               )}
             </motion.div>
