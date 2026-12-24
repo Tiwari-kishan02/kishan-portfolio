@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIntroTimeline } from "@/hooks/useIntroTimeline";
-import { Volume2, VolumeX, Eye, EyeOff, FastForward } from "lucide-react";
+import { Eye, EyeOff, FastForward } from "lucide-react";
 
 // Lazy load visual scene components so pre-screen renders instantly
 const StormCanvas = dynamic(() => import("./StormCanvas"), { ssr: false });
@@ -15,13 +15,11 @@ const GateDoors = dynamic(() => import("./GateDoors"), { ssr: false });
 export default function IntroController() {
   const {
     phase,
-    muted,
     reduceFlashing,
     reducedMotion,
     cameraShake,
     start,
     skip,
-    toggleMute,
     toggleReduceFlashing,
   } = useIntroTimeline();
 
@@ -56,22 +54,12 @@ export default function IntroController() {
             <span className="hidden sm:inline">Safe FX</span>
           </button>
 
-          {/* Mute toggle */}
-          <button
-            onClick={toggleMute}
-            title={muted ? "Unmute audio" : "Mute audio"}
-            aria-label={muted ? "Unmute audio" : "Mute audio"}
-            className="p-2 rounded-lg bg-black/60 border border-white/10 text-slate-400 hover:text-white transition-colors"
-          >
-            {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-          </button>
-
           {/* Skip intro button */}
           <button
             onClick={skip}
             title="Skip intro directly to portfolio"
-            aria-label="Skip cinematic intro"
-            className="px-3.5 py-1.5 rounded-lg bg-black/60 border border-crimson-900/60 text-slate-300 hover:text-white hover:border-crimson-600 transition-all text-xs font-mono flex items-center gap-1.5 shadow-sm"
+            aria-label="Skip intro"
+            className="px-3.5 py-1.5 rounded-lg bg-black/60 border border-crimson-900/60 text-slate-300 hover:text-white hover:border-crimson-600 transition-all text-xs font-mono flex items-center gap-1.5 shadow-sm min-h-[36px] cursor-pointer"
           >
             <span>Skip</span>
             <FastForward size={13} className="text-crimson-400" />
@@ -91,9 +79,6 @@ export default function IntroController() {
             >
               <p className="text-xs sm:text-sm font-mono tracking-[0.35em] text-crimson-400 uppercase drop-shadow-[0_0_15px_rgba(229,56,59,0.8)]">
                 [ TAP TO AWAKEN ]
-              </p>
-              <p className="text-[10px] text-slate-600 tracking-widest uppercase mt-3">
-                Sound Experience Enabled
               </p>
             </motion.div>
           </div>
