@@ -96,9 +96,14 @@ export default function IntroController() {
           />
         )}
 
-        {/* 3. GOTHIC TATTOO NAME */}
-        {(phase === "tattoo" || phase === "stats") && (
-          <TattooName active={phase === "tattoo" || phase === "stats"} />
+        {/* 3. TATTOO-INK NAME (draws outline, fills off-white/deep-red, glides into hero) */}
+        {(phase === "tattoo" || phase === "stats" || phase === "gate") && (
+          <TattooName
+            active={phase === "tattoo" || phase === "stats" || phase === "gate"}
+            movingToHero={phase === "stats"}
+            fadingOut={phase === "gate"}
+            reducedMotion={reducedMotion}
+          />
         )}
 
         {/* 4. STAT CARDS COUNT-UP */}
