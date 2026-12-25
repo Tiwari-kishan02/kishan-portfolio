@@ -40,8 +40,8 @@ export default function ParticleCanvas({ className = "" }: { className?: string 
       const rect = canvas.getBoundingClientRect();
       W = rect.width;
       H = rect.height;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
     };
@@ -50,7 +50,7 @@ export default function ParticleCanvas({ className = "" }: { className?: string 
     ro.observe(canvas);
 
     // Optimized particle count: fewer on mobile screens
-    const COUNT = isMobile ? 35 : 85;
+    const COUNT = isMobile ? 30 : 80;
     const particles: Particle[] = Array.from({ length: COUNT }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
@@ -61,13 +61,11 @@ export default function ParticleCanvas({ className = "" }: { className?: string 
       color: COLORS_CRIMSON[Math.floor(Math.random() * COLORS_CRIMSON.length)],
     }));
 
-    let rafId = 0;
-
-    const draw = () => {
+    const render = () => {
       ctx.clearRect(0, 0, W, H);
 
       // Connection lines between nearby particles
-      const maxDist = isMobile ? 70 : 95;
+      const maxDist = isMobile ? 68 : 95;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -103,14 +101,66 @@ export default function ParticleCanvas({ className = "" }: { className?: string 
         ctx.fill();
         ctx.restore();
       });
-
-      rafId = requestAnimationFrame(draw);
     };
 
-    rafId = requestAnimationFrame(draw);
+    // Draw one static frame for reduced motion and exit without starting a loop
+    render();
+    if (reduced) {
+      return () => {
+        ro.disconnect();
+      };
+    }
+
+    let rafId = 0;
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
+
+    const startLoop = () => {
+      if (rafId || !isVisible || !isTabVisible) return;
+      const tick = () => {
+        if (!isVisible || !isTabVisible) {
+          rafId = 0;
+          return;
+        }
+        render();
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isVisible = entry.isIntersecting;
+              if (isVisible) startLoop();
+              else stopLoop();
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+    io?.observe(canvas);
+
+    const onVisibility = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) startLoop();
+      else stopLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       ro.disconnect();
     };
   }, []);

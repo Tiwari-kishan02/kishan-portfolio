@@ -28,6 +28,10 @@ export default function CustomCursor() {
 
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
     const animate = () => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
       ringX = lerp(ringX, mouseX, 0.12);
       ringY = lerp(ringY, mouseY, 0.12);
       if (ringRef.current) {
@@ -36,6 +40,17 @@ export default function CustomCursor() {
       }
       rafId = requestAnimationFrame(animate);
     };
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!rafId) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
     rafId = requestAnimationFrame(animate);
 
     const onEnter = () => setIsHovering(true);
@@ -59,6 +74,7 @@ export default function CustomCursor() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("mousemove", onMove);
       document.body.style.cursor = "";
       obs.disconnect();
