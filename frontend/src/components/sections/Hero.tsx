@@ -6,6 +6,7 @@ import { Github, Linkedin } from "@/components/ui/Icons";
 import ParticleCanvas from "@/components/ui/ParticleCanvas";
 import TypewriterText from "@/components/ui/TypewriterText";
 import DownloadCvButton from "@/components/ui/DownloadCvButton";
+import TechSphere from "@/components/ui/TechSphere";
 import { PROFILE } from "@/data/profile";
 
 const stagger = (i: number) => ({
@@ -15,14 +16,16 @@ const stagger = (i: number) => ({
 });
 
 export default function Hero() {
-  const liveDemos = [
-    { name: "Aegis", url: "https://aegis.kishantech.me", label: "Women Safety App" },
-    { name: "SafetyNet+", url: "https://safety.kishantech.me", label: "ML Scam Detector" },
-    { name: "Chitti", url: "https://chitti.kishantech.me", label: "AI Security Assistant" },
-  ];
+  const liveDemos = PROFILE.projects
+    .filter((p) => Boolean(p.liveUrl && p.liveUrl.trim().length > 0))
+    .map((p) => ({
+      name: p.title,
+      url: p.liveUrl!,
+      label: p.tagline,
+    }));
 
   return (
-    <section id="hero" className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden pt-20 pb-10">
+    <section id="hero" className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden pt-24 sm:pt-28 pb-10">
       {/* Particle canvas background with subtle red tint */}
       <div className="absolute inset-0 z-0">
         <ParticleCanvas className="w-full h-full" />
@@ -49,14 +52,51 @@ export default function Hero() {
           <span>Available for Software Engineering Roles &amp; Internships</span>
         </motion.div>
 
-        {/* Full Name */}
-        <motion.h1
-          {...stagger(1)}
-          className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-3 leading-[1.1]"
+        {/* Full Name — Bold display font, tight tracking, staggered letter rise + subtle shine */}
+        <h1
+          aria-label="Kishan Tiwari"
+          className="relative inline-block overflow-hidden font-display font-extrabold text-[clamp(2.85rem,9vw,5.5rem)] tracking-[-0.04em] mb-4 leading-[1.05] py-1"
         >
-          <span className="text-slate-100 font-extrabold tracking-tight">Kishan</span>{" "}
-          <span className="text-gradient-crimson font-extrabold">Tiwari</span>
-        </motion.h1>
+          <span className="inline-block whitespace-nowrap">
+            {Array.from("Kishan").map((char, idx) => (
+              <motion.span
+                key={`k-${idx}`}
+                aria-hidden="true"
+                className="inline-block text-[#f5f5f7]"
+                initial={{ y: "100%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.1 + idx * 0.04,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                {char}
+              </motion.span>
+            ))}
+          </span>
+          <span className="inline-block w-[0.22em]" aria-hidden="true">&nbsp;</span>
+          <span className="inline-block whitespace-nowrap">
+            {Array.from("Tiwari").map((char, idx) => (
+              <motion.span
+                key={`t-${idx}`}
+                aria-hidden="true"
+                className="inline-block text-[#c1121f]"
+                initial={{ y: "100%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.34 + idx * 0.04,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                {char}
+              </motion.span>
+            ))}
+          </span>
+          {/* Occasional subtle diagonal shine */}
+          <span className="hero-shine-sweep" aria-hidden="true" />
+        </h1>
 
         {/* One-Sentence Pitch under Hero Name */}
         <motion.p
@@ -166,19 +206,8 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Skills Marquee Bar */}
-      <div className="relative z-10 w-full mt-10 mb-8 py-3 border-y border-crimson-900/40 bg-surface-950/70 backdrop-blur-sm overflow-hidden">
-        <div className="flex w-[200%] animate-marquee select-none">
-          <div className="flex shrink-0 items-center gap-8 px-4 text-xs font-mono uppercase tracking-widest text-slate-400">
-            {PROFILE.skills.map((s) => s.name).concat(PROFILE.skills.map((s) => s.name)).map((skill, idx) => (
-              <span key={idx} className="flex items-center gap-3">
-                <span className="text-slate-300 font-semibold">{skill}</span>
-                <span className="text-crimson-500 font-black">♦</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Rotating 3D Tech Stack Sphere (desktop) / Opposing Dual Marquee (mobile) */}
+      <TechSphere />
 
       {/* Icon-Only Scroll Indicator (fixed stray link text) */}
       <motion.a

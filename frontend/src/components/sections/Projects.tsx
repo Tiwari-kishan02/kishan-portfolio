@@ -4,6 +4,7 @@ import { useState, useRef, MouseEvent, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { PROFILE, ProjectItem } from "@/data/profile";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { Github } from "@/components/ui/Icons";
@@ -70,9 +71,15 @@ function TiltProjectCard({ project, index, isCompact = false }: { project: Proje
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.06 }}
+      initial={{ opacity: 0, x: index % 2 === 0 ? -24 : 24, y: 16 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      whileHover={isTouchDevice ? undefined : { y: -8 }}
+      transition={{
+        duration: 0.55,
+        delay: Math.min(index * 0.08, 0.32),
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className="perspective-1000 h-full flex flex-col"
     >
       <div
@@ -256,18 +263,12 @@ export default function Projects() {
   return (
     <section id="projects" className="py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
-        <AnimatedSection className="text-center mb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-crimson-500 mb-2 inline-block">
-            Production &amp; Applied Engineering
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-3">
-            Projects Portfolio
-          </h2>
-          <div className="w-20 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 to-crimson-400 mb-4 shadow-glow-crimson" />
-          <p className="text-slate-400 text-sm max-w-lg mx-auto leading-relaxed">
-            Full-stack web applications, machine-learning security classifiers, AI assistants, and AI search games.
-          </p>
-        </AnimatedSection>
+        <SectionHeading
+          eyebrow="Production & Applied Engineering"
+          title="Projects"
+          subtitle="Full-stack web applications, machine-learning security classifiers, AI assistants, and AI search games."
+          className="mb-12"
+        />
 
         {/* Filter Bar with Horizontal Scrolling on Mobile */}
         <AnimatedSection delay={0.1} className="mb-12">
@@ -325,12 +326,25 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Fourth Project: AI Search & Reasoning Game */}
+              {/* Additional existing projects */}
               {moreProjects.length > 0 && (
-                <div className="max-w-xl mx-auto pt-2">
-                  {moreProjects.map((project, idx) => (
-                    <TiltProjectCard key={project.slug} project={project} index={idx + 3} isCompact={true} />
-                  ))}
+                <div className="pt-4">
+                  <div className="flex items-center gap-2 mb-6">
+                    <span className="w-2 h-2 rounded-full bg-crimson-800" />
+                    <h3 className="text-sm font-mono uppercase tracking-widest text-slate-400">
+                      Additional Projects
+                    </h3>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    {moreProjects.map((project, idx) => (
+                      <TiltProjectCard
+                        key={project.slug}
+                        project={project}
+                        index={idx + featuredProjects.length}
+                        isCompact={true}
+                      />
+                    ))}
+                  </div>
                 </div>
               )}
             </motion.div>

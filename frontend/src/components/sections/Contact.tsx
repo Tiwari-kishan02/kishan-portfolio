@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import AnimatedSection from "@/components/ui/AnimatedSection";
+import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { PROFILE } from "@/data/profile";
 import { Mail, MapPin, CheckCircle2, Globe, Send, Terminal as TerminalIcon, ExternalLink, Code } from "lucide-react";
@@ -73,18 +73,22 @@ export default function Contact() {
   return (
     <section id="contact" className="py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
-        <AnimatedSection className="text-center mb-14">
-          <p className="text-xs font-mono uppercase tracking-widest text-crimson-400 mb-2">Get In Touch</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-3 tracking-tight">Contact Kishan</h2>
-          <div className="w-16 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700 mb-4" />
-          <p className="text-slate-400 text-sm max-w-sm mx-auto">
-            Open to software engineering internships, entry-level developer roles, or technical collaborations.
-          </p>
-        </AnimatedSection>
+        <SectionHeading
+          eyebrow="Get In Touch"
+          title="Contact Kishan"
+          subtitle="Open to software engineering internships, entry-level developer roles, or technical collaborations."
+          className="mb-14"
+        />
 
         <div className="grid md:grid-cols-12 gap-10">
           {/* Info Column (md:col-span-5) */}
-          <AnimatedSection direction="left" className="md:col-span-5 flex flex-col justify-between gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-5 flex flex-col justify-between gap-6"
+          >
             <div className="glass glow-border-crimson rounded-2xl p-6 sm:p-8 space-y-6">
               <div>
                 <h3 className="text-xl font-bold text-slate-100 mb-1">Direct Channels</h3>
@@ -167,10 +171,16 @@ export default function Contact() {
                 </span>
               </div>
             </div>
-          </AnimatedSection>
+          </motion.div>
 
           {/* Form Column (md:col-span-7) */}
-          <AnimatedSection direction="right" className="md:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-7"
+          >
             <div className="glass glow-border-crimson rounded-2xl p-6 sm:p-8">
               <AnimatePresence mode="wait">
                 {status === "success" ? (
@@ -305,7 +315,7 @@ export default function Contact() {
                 )}
               </AnimatePresence>
             </div>
-          </AnimatedSection>
+          </motion.div>
         </div>
       </div>
     </section>

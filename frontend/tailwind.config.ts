@@ -56,9 +56,9 @@ const config: Config = {
         },
       },
       fontFamily: {
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "Fira Code", "Courier New", "monospace"],
-        blackletter: ["Pirata One", "Grenze Gotisch", "UnifrakturMaguntia", "Cinzel Decorative", "serif"],
       },
       animation: {
         "fade-up":        "fadeUp 0.6s ease forwards",

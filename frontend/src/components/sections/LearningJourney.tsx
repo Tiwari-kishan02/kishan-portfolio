@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import AnimatedSection from "@/components/ui/AnimatedSection";
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import SectionHeading from "@/components/ui/SectionHeading";
 import ProgressBar from "@/components/ui/ProgressBar";
 import { BookOpen, Cloud, CheckCircle2, Clock, ArrowRight, ShieldCheck, Cpu, ExternalLink } from "lucide-react";
 import { PROFILE } from "@/data/profile";
@@ -13,6 +13,13 @@ type JourneyTab = "dsa" | "cloud-devops";
 export default function LearningJourney() {
   const [activeTab, setActiveTab] = useState<JourneyTab>("dsa");
   const { dsaLanguage, dsaSolvedReal, dsaTopics = [], leetcodeUrl, cloudDevops } = PROFILE.learningJourney;
+  const roadmapRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: roadmapRef,
+    offset: ["start 85%", "end 55%"],
+  });
+  const roadmapLineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
     <section id="learning" className="py-24 px-6 relative">
@@ -23,14 +30,12 @@ export default function LearningJourney() {
       />
 
       <div className="max-w-5xl mx-auto relative z-10">
-        <AnimatedSection className="text-center mb-10">
-          <p className="text-xs font-mono uppercase tracking-widest text-crimson-400 mb-2">Technical Growth</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-3 tracking-tight">Learning Journey</h2>
-          <div className="w-16 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700 mb-4" />
-          <p className="text-slate-400 text-sm max-w-lg mx-auto">
-            Transparent tracking of problem-solving practice in {dsaLanguage} and my hands-on cloud learning pathway.
-          </p>
-        </AnimatedSection>
+        <SectionHeading
+          eyebrow="Technical Growth"
+          title="Learning Journey"
+          subtitle={`Transparent tracking of problem-solving practice in ${dsaLanguage} and my hands-on cloud learning pathway.`}
+          className="mb-10"
+        />
 
         {/* Two-Tab Switcher */}
         <div className="flex justify-center mb-10">
@@ -78,6 +83,19 @@ export default function LearningJourney() {
         </div>
 
         {/* Tab Content Panels */}
+        <div ref={roadmapRef} className="relative">
+          {/* Scroll-drawn crimson timeline rail along the left edge of the journey */}
+          <div
+            className="hidden sm:block absolute left-3 top-2 bottom-2 w-0.5 bg-white/10 rounded-full"
+            aria-hidden="true"
+          />
+          <motion.div
+            style={{ scaleY: roadmapLineScaleY, transformOrigin: "top" }}
+            className="hidden sm:block absolute left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-crimson-500 via-crimson-600 to-crimson-900 rounded-full shadow-[0_0_10px_rgba(229,56,59,0.5)]"
+            aria-hidden="true"
+          />
+
+          <div className="sm:pl-10">
         <AnimatePresence mode="wait">
           {activeTab === "dsa" ? (
             /* TAB 1: DSA IN C++ */
@@ -243,7 +261,7 @@ export default function LearningJourney() {
                           {cloudDevops.inProgress.title}
                         </h3>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-crimson-600/50 text-crimson-200 border border-crimson-500/50">
-                          Target: {cloudDevops.inProgress.target}
+                          {cloudDevops.inProgress.target}
                         </span>
                       </div>
                       <p className="text-xs text-slate-300 mt-0.5">
@@ -313,6 +331,8 @@ export default function LearningJourney() {
             </motion.div>
           )}
         </AnimatePresence>
+          </div>
+        </div>
       </div>
     </section>
   );

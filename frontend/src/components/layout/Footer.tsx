@@ -6,7 +6,7 @@ import { PROFILE } from "@/data/profile";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-crimson-900/30 bg-surface-950/90 backdrop-blur-md mt-20 relative overflow-hidden">
+    <footer className="border-t border-crimson-900/30 bg-surface-950/65 backdrop-blur-sm mt-20 relative z-10 overflow-hidden">
       {/* Subtle top crimson glow */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-crimson-500/50 to-transparent"

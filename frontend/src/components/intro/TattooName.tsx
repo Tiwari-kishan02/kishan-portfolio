@@ -4,141 +4,262 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { PROFILE } from "@/data/profile";
 
-export default function TattooName({ active }: { active: boolean }) {
-  const [filled, setFilled] = useState(false);
-  const [needlePos, setNeedlePos] = useState({ x: 0, y: 0 });
+interface TattooNameProps {
+  active: boolean;
+  /** When true, smoothly glides the filled name upward toward the hero heading */
+  movingToHero?: boolean;
+  /** Subtle final fade as the gate swings open into the hero */
+  fadingOut?: boolean;
+  reducedMotion?: boolean;
+}
+
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+export default function TattooName({
+  active,
+  movingToHero = false,
+  fadingOut = false,
+  reducedMotion = false,
+}: TattooNameProps) {
+  const [filled, setFilled] = useState(reducedMotion);
+
+  const nameParts = PROFILE.name.trim().split(/\s+/);
+  const firstName = nameParts[0] || "Kishan";
+  const lastName = nameParts.slice(1).join(" ") || "Tiwari";
 
   useEffect(() => {
     if (!active) return;
-    // Stroke takes ~2.6s, then ink fills
-    const fillTimer = setTimeout(() => setFilled(true), 2600);
+    if (reducedMotion) {
+      setFilled(true);
+      return;
+    }
+    setFilled(false);
+    // Stroke outline finishes ~2.35s, then ink fills both words
+    const fillTimer = setTimeout(() => setFilled(true), 2300);
     return () => clearTimeout(fillTimer);
-  }, [active]);
+  }, [active, reducedMotion]);
 
   if (!active) return null;
 
+  const targetY = fadingOut ? "-26vh" : movingToHero ? "-22vh" : "0vh";
+  const targetScale = fadingOut ? 0.58 : movingToHero ? 0.68 : 1;
+  const targetOpacity = fadingOut ? 0 : 1;
+
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none px-6">
-      {/* SVG Ink Filter for bleeding effect */}
+    <motion.div
+      className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none px-4 sm:px-6 overflow-hidden"
+      initial={{ opacity: 1, y: "0vh", scale: 1 }}
+      animate={{
+        opacity: targetOpacity,
+        y: targetY,
+        scale: targetScale,
+      }}
+      transition={{
+        duration: fadingOut ? 0.85 : 0.9,
+        ease: EASE_OUT_EXPO,
+      }}
+    >
+      {/* SVG Ink Bleed Filter */}
       <svg className="absolute w-0 h-0" aria-hidden="true">
-        <filter id="inkBleed" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
+        <defs>
+          <filter id="inkBleed" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.035"
+              numOctaves="2"
+              result="noise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale={reducedMotion ? 0 : 2.2}
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
       </svg>
 
       <div className="relative text-center max-w-4xl w-full">
-        {/* Needle tracking indicator */}
-        <motion.div
-          className="absolute w-2 h-2 rounded-full bg-crimson-500 shadow-glow-crimson pointer-events-none z-30"
-          initial={{ opacity: 0 }}
-          animate={{
-            opacity: [0, 1, 1, 0],
-            x: ["-40%", "40%", "-30%", "30%"],
-            y: [-10, 15, -15, 10],
-          }}
-          transition={{ duration: 2.6, ease: "easeInOut" }}
-        />
+        {/* Moving tattoo needle tip indicator */}
+        {!reducedMotion && !filled && (
+          <motion.div
+            className="hidden sm:block absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-crimson-500 shadow-[0_0_16px_rgba(229,56,59,0.95)] pointer-events-none z-30"
+            initial={{ left: "10%", opacity: 0, y: -4 }}
+            animate={{
+              left: ["10%", "46%", "52%", "88%"],
+              y: [-8, 10, -10, 6],
+              opacity: [0, 1, 1, 0],
+            }}
+            transition={{ duration: 2.35, ease: "easeInOut" }}
+          />
+        )}
 
-        {/* Primary Gothic Calligraphy SVG Name */}
-        <div className="relative flex justify-center items-center py-4">
+        {/* Primary Tattoo-Ink Name SVG */}
+        <div className="relative flex justify-center items-center py-2 sm:py-4 w-full">
           <svg
-            viewBox="0 0 880 140"
-            className="w-full max-w-3xl h-auto overflow-visible"
-            style={{ filter: "url(#inkBleed)" }}
+            viewBox="0 0 920 150"
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            aria-label={PROFILE.name}
+            className="w-full max-w-[92vw] sm:max-w-3xl h-auto overflow-visible"
+            style={{ filter: reducedMotion ? undefined : "url(#inkBleed)" }}
           >
-            <defs>
-              <linearGradient id="bloodGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="45%" stopColor="#ff4d6d" />
-                <stop offset="85%" stopColor="#c1121f" />
-                <stop offset="100%" stopColor="#780000" />
-              </linearGradient>
-
-              <linearGradient id="inkFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#1a0203" />
-                <stop offset="40%" stopColor="#4a0404" />
-                <stop offset="80%" stopColor="#c1121f" />
-                <stop offset="100%" stopColor="#e5383b" />
-              </linearGradient>
-            </defs>
-
-            {/* Stroke Outline Pass (Needle Inking Animation) */}
+            {/* Stroke Outline Pass: "Kishan" (off-white ink line) */}
             <motion.text
-              x="50%"
-              y="58%"
-              textAnchor="middle"
+              x="448"
+              y="84"
+              textAnchor="end"
               dominantBaseline="middle"
-              className="font-blackletter text-6xl md:text-8xl select-none"
               fill="transparent"
-              stroke="url(#bloodGlowGrad)"
-              strokeWidth="2.5"
-              strokeDasharray="1400"
-              initial={{ strokeDashoffset: 1400 }}
-              animate={{ strokeDashoffset: 0 }}
-              transition={{ duration: 2.6, ease: [0.16, 1, 0.3, 1] }}
+              stroke="#f5f5f7"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="900"
+              initial={{ strokeDashoffset: reducedMotion ? 0 : 900, opacity: reducedMotion ? 0 : 1 }}
+              animate={{ strokeDashoffset: 0, opacity: filled ? 0.15 : 1 }}
+              transition={{
+                strokeDashoffset: { duration: 1.3, ease: EASE_OUT_EXPO },
+                opacity: { duration: 0.6, delay: filled ? 0.2 : 0 },
+              }}
               style={{
-                fontFamily: "'Pirata One', 'Grenze Gotisch', 'UnifrakturMaguntia', 'Cinzel Decorative', Georgia, serif",
-                letterSpacing: "0.06em",
+                fontFamily: "var(--font-display), system-ui, sans-serif",
+                fontSize: "96px",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
               }}
             >
-              {PROFILE.name}
+              {firstName}
             </motion.text>
 
-            {/* Inked Fill Pass */}
+            {/* Stroke Outline Pass: "Tiwari" (deep crimson ink line) */}
             <motion.text
-              x="50%"
-              y="58%"
-              textAnchor="middle"
+              x="472"
+              y="84"
+              textAnchor="start"
               dominantBaseline="middle"
-              className="font-blackletter text-6xl md:text-8xl select-none"
-              fill="url(#inkFillGrad)"
+              fill="transparent"
               stroke="#e5383b"
-              strokeWidth="0.8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: filled ? 1 : 0 }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="900"
+              initial={{ strokeDashoffset: reducedMotion ? 0 : 900, opacity: reducedMotion ? 0 : 1 }}
+              animate={{ strokeDashoffset: 0, opacity: filled ? 0.2 : 1 }}
+              transition={{
+                strokeDashoffset: { duration: 1.35, delay: 0.95, ease: EASE_OUT_EXPO },
+                opacity: { duration: 0.6, delay: filled ? 0.2 : 0 },
+              }}
               style={{
-                fontFamily: "'Pirata One', 'Grenze Gotisch', 'UnifrakturMaguntia', 'Cinzel Decorative', Georgia, serif",
-                letterSpacing: "0.06em",
-                filter: "drop-shadow(0 0 25px rgba(229,56,59,0.7))",
+                fontFamily: "var(--font-display), system-ui, sans-serif",
+                fontSize: "96px",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
               }}
             >
-              {PROFILE.name}
+              {lastName}
+            </motion.text>
+
+            {/* Ink Fill Pass: "Kishan" in off-white */}
+            <motion.text
+              x="448"
+              y="84"
+              textAnchor="end"
+              dominantBaseline="middle"
+              fill="#f5f5f7"
+              stroke="#f5f5f7"
+              strokeWidth="0.6"
+              initial={{ opacity: reducedMotion ? 1 : 0 }}
+              animate={{ opacity: filled ? 1 : 0 }}
+              transition={{ duration: 0.85, ease: "easeOut" }}
+              style={{
+                fontFamily: "var(--font-display), system-ui, sans-serif",
+                fontSize: "96px",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                filter: "drop-shadow(0 0 14px rgba(245,245,247,0.22))",
+              }}
+            >
+              {firstName}
+            </motion.text>
+
+            {/* Ink Fill Pass: "Tiwari" in deep red */}
+            <motion.text
+              x="472"
+              y="84"
+              textAnchor="start"
+              dominantBaseline="middle"
+              fill="#c1121f"
+              stroke="#e5383b"
+              strokeWidth="0.8"
+              initial={{ opacity: reducedMotion ? 1 : 0 }}
+              animate={{ opacity: filled ? 1 : 0 }}
+              transition={{ duration: 0.85, delay: reducedMotion ? 0 : 0.15, ease: "easeOut" }}
+              style={{
+                fontFamily: "var(--font-display), system-ui, sans-serif",
+                fontSize: "96px",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                filter: "drop-shadow(0 0 22px rgba(193,18,31,0.65))",
+              }}
+            >
+              {lastName}
             </motion.text>
           </svg>
         </div>
 
-        {/* Ink Drips */}
-        <div className="relative h-6 flex justify-center gap-12 overflow-visible">
-          {[0, 1, 2, 3].map((drip, idx) => (
-            <motion.div
-              key={idx}
-              className="w-1 bg-gradient-to-b from-crimson-600 to-transparent rounded-full"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{
-                height: filled ? [0, 24, 38] : 0,
-                opacity: filled ? [0, 0.8, 0] : 0,
-                y: [0, 10, 25],
-              }}
-              transition={{ duration: 1.8, delay: 0.2 + idx * 0.25, repeat: Infinity, repeatDelay: 2.5 }}
-            />
-          ))}
-        </div>
-
-        {/* Tagline Reveal */}
+        {/* Thin red underline sweep */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: filled ? 1 : 0, y: filled ? 0 : 15 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-3"
+          className="h-[2px] mx-auto bg-gradient-to-r from-transparent via-crimson-600 to-transparent shadow-[0_0_12px_rgba(193,18,31,0.75)] origin-left"
+          initial={{ scaleX: reducedMotion ? 1 : 0, opacity: reducedMotion ? 1 : 0 }}
+          animate={{
+            scaleX: filled ? 1 : 0,
+            opacity: filled ? 1 : 0,
+          }}
+          transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+          style={{ width: "min(360px, 65vw)" }}
+        />
+
+        {/* Subtle ink drips beneath "Tiwari" */}
+        {!reducedMotion && !movingToHero && (
+          <div className="relative h-6 flex justify-center pl-24 sm:pl-40 gap-8 sm:gap-12 overflow-visible">
+            {[0, 1, 2].map((idx) => (
+              <motion.div
+                key={idx}
+                className="w-[3px] bg-gradient-to-b from-crimson-600 to-transparent rounded-full"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{
+                  height: filled ? [0, 18, 28] : 0,
+                  opacity: filled ? [0, 0.85, 0] : 0,
+                  y: [0, 6, 18],
+                }}
+                transition={{
+                  duration: 1.5,
+                  delay: 0.15 + idx * 0.22,
+                  repeat: Infinity,
+                  repeatDelay: 2.2,
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Tagline Reveal (fades away once gliding to hero) */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{
+            opacity: filled && !movingToHero && !fadingOut ? 1 : 0,
+            y: filled ? 0 : 12,
+          }}
+          transition={{ duration: 0.55, delay: movingToHero ? 0 : 0.2 }}
+          className="mt-1"
         >
-          <p className="text-sm md:text-base font-mono uppercase tracking-[0.25em] text-slate-300 drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">
+          <p className="text-xs sm:text-sm md:text-base font-mono uppercase tracking-[0.22em] text-slate-300">
             {PROFILE.tagline}
           </p>
-          <div className="w-24 h-px mx-auto mt-3 bg-gradient-to-r from-transparent via-crimson-500 to-transparent shadow-glow-crimson" />
         </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }

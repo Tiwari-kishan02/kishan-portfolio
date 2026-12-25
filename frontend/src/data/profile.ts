@@ -142,9 +142,9 @@ export const PROFILE: ProfileData = {
     "Python • Flask • FastAPI • AWS",
     "Machine Learning & AI Integration",
   ],
-  pitch: "B.Sc. IT student building full-stack web applications with Python, Flask, FastAPI and AWS.",
+  pitch: "B.Sc. IT student building Python-based web applications and security tools with Flask, FastAPI and AWS.",
   summary:
-    "B.Sc. IT student (graduating June 2027) seeking a software engineer internship or entry-level role. Builds and deploys end-to-end web applications with Python, Flask, FastAPI and JavaScript, and integrates machine-learning models into them, including a women-safety platform and an ML-based scam and phishing detector. Has solved 50 Data Structures and Algorithms problems on LeetCode in C++, and works comfortably with Linux, Git/GitHub and AWS fundamentals.",
+    "B.Sc. Information Technology student (graduating June 2027) seeking a software engineering internship or entry-level role. Builds and deploys Python-based web applications and security-focused tools using Flask, FastAPI, JavaScript and machine-learning libraries. Project experience includes GitHub-integrated code security scanning, digital scam detection and phishing-URL analysis. Solved 50 Data Structures and Algorithms problems on LeetCode in C++; familiar with Linux, Git/GitHub and AWS fundamentals.",
   aboutHonestNote:
     "Also interested in cloud and DevOps practices, and currently learning AWS.",
   domain: "kishantech.me",
@@ -158,8 +158,8 @@ export const PROFILE: ProfileData = {
   spokenLanguages: ["English", "Hindi", "Marathi (Basic)"],
 
   stats: {
-    projectsCount: 4,
-    skillsCount: 17, // 17 deduplicated skills
+    projectsCount: 5, // 3 CV featured + 2 kept existing projects
+    skillsCount: 18, // 18 deduplicated skills from updated CV
     certificationsCount: 3,
     dsaSolvedCount: 50, // Real value: 50 LeetCode problems solved
     graduatingYear: "2027",
@@ -170,7 +170,7 @@ export const PROFILE: ProfileData = {
       degree: "B.Sc. Information Technology",
       institution: "Rajiv Gandhi College, Vashi",
       university: "University of Mumbai",
-      timeline: "Expected June 2027",
+      timeline: "Expected Jun 2027",
       score: "CGPA: 7.50",
     },
   ],
@@ -186,16 +186,16 @@ export const PROFILE: ProfileData = {
       role: "Data Entry & BGV Process Executive",
       company: "MIST IT Services Pvt. Ltd.",
       location: "Navi Mumbai",
-      period: "April 2026 - July 2026",
+      period: "Apr 2026 – Jul 2026",
       description: [
-        "Managed data entry for background verification (BGV) cases with a focus on accuracy and timely turnaround.",
+        "Managed background-verification case data with attention to accuracy and timely turnaround.",
         "Handled sensitive candidate information carefully while following defined verification processes.",
       ],
     },
   ],
 
-  // Grouped into categories. Deduplicated JavaScript.
-  // Only AWS and DSA carry the "Learning" status badge.
+  // Grouped into categories from updated CV. Deduplicated JavaScript.
+  // Only AWS fundamentals and DSA carry the "Learning" status badge.
   skills: [
     // Languages
     { name: "Python", category: "Languages" },
@@ -212,11 +212,12 @@ export const PROFILE: ProfileData = {
 
     // AI / ML
     { name: "Scikit-learn", category: "AI / ML" },
-    { name: "Text Classification", category: "AI / ML" },
-    { name: "AI Fundamentals", category: "AI / ML" },
+    { name: "Text classification", category: "AI / ML" },
+    { name: "Phishing detection", category: "AI / ML" },
+    { name: "AI fundamentals", category: "AI / ML" },
 
     // Cloud & Tools
-    { name: "AWS", category: "Cloud & Tools", status: "Learning", notes: "AWS fundamentals & CLF-C02 preparation" },
+    { name: "AWS fundamentals", category: "Cloud & Tools", status: "Learning", notes: "CLF-C02 exam preparation" },
     { name: "Linux", category: "Cloud & Tools" },
     { name: "Git", category: "Cloud & Tools" },
     { name: "GitHub", category: "Cloud & Tools" },
@@ -228,6 +229,87 @@ export const PROFILE: ProfileData = {
   projects: [
     {
       id: 1,
+      slug: "pipeguard",
+      title: "PipeGuard",
+      tagline: "GitHub CI/CD Security Scanner",
+      description:
+        "A GitHub-connected security scanner that analyses repositories for exposed secrets, vulnerable dependencies and insecure Docker/CI configurations, presenting findings with security and code-quality scores.",
+      problem:
+        "Exposed secrets, vulnerable dependencies and insecure Docker or CI configurations can slip into repositories before review.",
+      solution:
+        "Integrates with GitHub to scan repositories, store scan history, handle webhooks and generate reviewable auto-fix Pull Requests before merging.",
+      techStack: ["Python", "FastAPI", "PostgreSQL", "GitHub API", "HTMX"],
+      features: [
+        "Developed a GitHub-connected security scanner that analyses repositories for exposed secrets, vulnerable dependencies and insecure Docker/CI configurations, presenting findings with security and code-quality scores.",
+        "Implemented scan history, webhook support and reviewable auto-fix Pull Requests, allowing developers to inspect proposed code changes before merging.",
+      ],
+      challenges: [], // Not listed in CV; intentionally left empty
+      liveUrl: "https://pipeguard.kishantech.me",
+      // githubUrl not in CV: safely omitted so UI links to GitHub Profile
+      category: "Security",
+      status: "Completed",
+      badge: "Featured",
+      isFeatured: true,
+      screenshots: [],
+    },
+    {
+      id: 2,
+      slug: "safetynet",
+      title: "SafetyNet+",
+      tagline: "AI-Based Digital Safety Platform",
+      description:
+        "SafetyNet+ helps users check suspicious phone numbers and accounts and analyse potentially fraudulent SMS/OTP messages and phishing emails using Scikit-learn text-classification models.",
+      problem:
+        "Everyday internet users frequently encounter deceptive SMS/OTP messages, suspicious accounts and phishing emails.",
+      solution:
+        "A Flask-based digital safety platform integrating Scikit-learn text-classification models for spam and fraud detection behind a straightforward web interface.",
+      techStack: ["Python", "Flask", "Scikit-learn", "HTML", "CSS", "JavaScript"],
+      features: [
+        "Built a Flask-based digital safety platform to check suspicious phone numbers and accounts and analyse potentially fraudulent SMS/OTP messages and phishing emails.",
+        "Integrated Scikit-learn text-classification models for spam and fraud detection, presenting results through a straightforward web interface.",
+      ],
+      challenges: [
+        "Mitigating false positives on authentic transactional banking SMS messages.",
+        "Minimizing model inference latency for real-time text analysis.",
+      ],
+      liveUrl: "https://safety.kishantech.me",
+      githubUrl: "https://github.com/Tiwari-kishan02/Safety-Net-",
+      category: "Security",
+      status: "Completed",
+      badge: "Featured",
+      isFeatured: true,
+      screenshots: [],
+    },
+    {
+      id: 3,
+      slug: "chitti",
+      title: "Chitti",
+      tagline: "AI Security Assistant",
+      description:
+        "Chitti is a phishing-URL detection service that exposes a machine-learning model through a FastAPI backend, with planned Docker containerisation and AWS CI/CD deployment.",
+      problem:
+        "Programmatic threat evaluation systems require high-speed URL analysis APIs capable of assessing inbound web links rapidly.",
+      solution:
+        "FastAPI backend serving a machine-learning phishing-URL detection model, with Docker containerisation and automated CI/CD deployment on AWS planned next.",
+      techStack: ["Python", "FastAPI", "Machine Learning", "Docker", "CI/CD", "AWS"],
+      features: [
+        "Developing a phishing-URL detection service that exposes a machine-learning model through a FastAPI backend.",
+        "Planned next phase: containerise the service with Docker and establish an automated CI/CD deployment workflow on AWS.",
+      ],
+      challenges: [
+        "Optimizing lexical feature extraction for URLs without relying on slow external DNS lookups.",
+        "Structuring modular microservice code to prepare for upcoming Dockerized deployment.",
+      ],
+      liveUrl: "https://chitti.kishantech.me",
+      githubUrl: "https://github.com/Tiwari-kishan02/Chitti",
+      category: "AI",
+      status: "In progress",
+      badge: "In Progress",
+      isFeatured: true,
+      screenshots: [],
+    },
+    {
+      id: 4,
       slug: "aegis",
       title: "Aegis",
       tagline: "Full-Stack Women Safety Web Application",
@@ -250,68 +332,11 @@ export const PROFILE: ProfileData = {
       githubUrl: "https://github.com/Tiwari-kishan02/aegis-her",
       category: "Security",
       status: "Completed",
-      badge: "Featured",
-      isFeatured: true,
+      isFeatured: false,
       screenshots: [],
     },
     {
-      id: 2,
-      slug: "safetynet",
-      title: "SafetyNet+",
-      tagline: "AI-Based Digital Safety Platform",
-      description:
-        "SafetyNet+ protects users against online scams, social engineering attempts, fraudulent OTP lures, and phishing communications using machine-learning classifiers.",
-      problem:
-        "Everyday internet users frequently fall victim to deceptive smishing SMS campaigns and phishing links that evade simple regex filters.",
-      solution:
-        "Flask web application with trained Scikit-learn NLP models analyzing message semantics and URL heuristics to identify scams with high confidence.",
-      techStack: ["Python", "Flask", "Scikit-learn", "HTML", "CSS", "JavaScript"],
-      features: [
-        "Built a Flask web application that checks scam phone numbers and accounts and detects fake OTP messages and phishing emails.",
-        "Trained and integrated Scikit-learn models for spam and fraud text classification behind a simple, user-friendly interface.",
-      ],
-      challenges: [
-        "Mitigating false positives on authentic transactional banking SMS messages.",
-        "Minimizing model inference latency for real-time text analysis.",
-      ],
-      liveUrl: "https://safety.kishantech.me",
-      githubUrl: "https://github.com/Tiwari-kishan02/Safety-Net-",
-      category: "Security",
-      status: "Completed",
-      badge: "Featured",
-      isFeatured: true,
-      screenshots: [],
-    },
-    {
-      id: 3,
-      slug: "chitti",
-      title: "Chitti",
-      tagline: "AI Security Assistant",
-      description:
-        "Chitti is an AI-powered security assistant engineered to evaluate and detect malicious phishing URLs through machine-learning inference served via FastAPI.",
-      problem:
-        "Programmatic threat evaluation systems require high-speed URL analysis APIs capable of assessing inbound web links rapidly.",
-      solution:
-        "FastAPI backend serving machine-learning phishing classification inference, with upcoming Docker containerization and AWS CI/CD automation.",
-      techStack: ["Python", "FastAPI", "Machine Learning", "Docker", "CI/CD", "AWS"],
-      features: [
-        "Building an AI security assistant that detects phishing URLs using a machine-learning model served through a FastAPI backend.",
-        "Next phase: containerizing the service with Docker and automating build and deployment through a CI/CD pipeline on AWS.",
-      ],
-      challenges: [
-        "Optimizing lexical feature extraction for URLs without relying on slow external DNS lookups.",
-        "Structuring modular microservice code to prepare for upcoming Dockerized deployment.",
-      ],
-      liveUrl: "https://chitti.kishantech.me",
-      githubUrl: "https://github.com/Tiwari-kishan02/Chitti",
-      category: "AI",
-      status: "In progress",
-      badge: "In Progress",
-      isFeatured: true,
-      screenshots: [],
-    },
-    {
-      id: 4,
+      id: 5,
       slug: "wumpus-sokoban-ai",
       title: "Wumpus World & Sokoban AI Game",
       tagline: "Indian mythology-themed puzzle and search agent game",
@@ -342,10 +367,10 @@ export const PROFILE: ProfileData = {
 
   certifications: [
     {
-      title: "AWS Certified Cloud Practitioner (CLF-C02)",
+      title: "AWS Cloud Practitioner (CLF-C02)",
       issuer: "Amazon Web Services",
-      dateOrStatus: "Expected December 2026",
-      badge: "Expected Dec 2026",
+      dateOrStatus: "Exam preparation",
+      badge: "Exam Preparation",
       // credentialUrl omitted: show View Credential only when real URL is confirmed
     },
     {
@@ -396,9 +421,9 @@ export const PROFILE: ProfileData = {
       },
       inProgress: {
         title: "In Progress",
-        target: "December 2026",
+        target: "Exam preparation",
         description:
-          "AWS Certified Cloud Practitioner (CLF-C02) exam target: December 2026. Actively studying core architectural services.",
+          "AWS Cloud Practitioner (CLF-C02) exam preparation. Actively studying core AWS services.",
         services: [
           "EC2",
           "S3",

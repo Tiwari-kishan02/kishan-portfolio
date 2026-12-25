@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import AnimatedSection from "@/components/ui/AnimatedSection";
+import { motion } from "framer-motion";
+import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { ExternalLink, Award, Eye } from "lucide-react";
 import { PROFILE, type ProofImageItem } from "@/data/profile";
@@ -32,11 +33,7 @@ export default function Certifications() {
   return (
     <section id="certifications" className="py-24 px-6 relative">
       <div className="max-w-6xl mx-auto">
-        <AnimatedSection className="text-center mb-14">
-          <p className="text-xs font-mono uppercase tracking-widest text-crimson-400 mb-2">Credentials &amp; Verification</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-100 mb-3 tracking-tight">Certifications</h2>
-          <div className="w-16 h-1 mx-auto rounded-full bg-gradient-to-r from-crimson-600 via-crimson-500 to-crimson-700" />
-        </AnimatedSection>
+        <SectionHeading eyebrow="Credentials & Verification" title="Certifications" className="mb-14" />
 
         <div className="grid md:grid-cols-3 gap-6">
           {PROFILE.certifications.map((cert, index) => {
@@ -48,7 +45,13 @@ export default function Certifications() {
             const hasProofImages = Boolean(cert.proofImages && cert.proofImages.length > 0);
 
             return (
-              <AnimatedSection key={cert.title} delay={index * 0.1}>
+              <motion.div
+                key={cert.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <div className="h-full glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group border border-white/5 hover:border-crimson-800/40">
                   {/* Subtle top accent gradient */}
                   <div
@@ -147,7 +150,8 @@ export default function Certifications() {
                     </div>
                   ) : (
                     <div className="pt-2 border-t border-white/5">
-                      {cert.dateOrStatus.toLowerCase().includes("expected") && (
+                      {(cert.dateOrStatus.toLowerCase().includes("expected") ||
+                        cert.dateOrStatus.toLowerCase().includes("preparation")) && (
                         <p className="text-[11px] font-mono text-slate-500">
                           Official credential issued upon exam completion
                         </p>
@@ -155,7 +159,7 @@ export default function Certifications() {
                     </div>
                   )}
                 </div>
-              </AnimatedSection>
+              </motion.div>
             );
           })}
         </div>

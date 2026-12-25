@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PROFILE } from "@/data/profile";
+import PipeGuardPage from "../pipeguard/page";
 import AegisPage from "../aegis/page";
 import SafetyNetPage from "../safetynet/page";
 import ChittiPage from "../chitti/page";
@@ -30,6 +31,8 @@ export default async function ProjectSlugDispatcher({ params }: Props) {
   const { slug } = await params;
 
   switch (slug) {
+    case "pipeguard":
+      return <PipeGuardPage />;
     case "aegis":
       return <AegisPage />;
     case "safetynet":
