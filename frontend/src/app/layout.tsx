@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import CustomCursor from "@/components/layout/CustomCursor";
 import GateIntro from "@/components/intro/GateIntro";
+import SnowfallCanvas from "@/components/ui/SnowfallCanvas";
 
 const displayFont = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -123,10 +124,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-surface-950 text-slate-200 antialiased overflow-x-hidden font-sans">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <GateIntro />
+          <SnowfallCanvas />
           <CustomCursor />
           <ScrollProgress />
           <Navbar />
-          <main id="main-content">{children}</main>
+          <main id="main-content" className="relative z-10">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>

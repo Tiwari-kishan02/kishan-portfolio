@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function PipeGuardPage() {
   return (
-    <main className="min-h-screen pt-24 pb-28 px-6 bg-[#050505] text-slate-100">
+    <main className="min-h-screen pt-24 pb-28 px-6 text-slate-100">
       <div className="max-w-5xl mx-auto">
         <Link
           href="/projects"
