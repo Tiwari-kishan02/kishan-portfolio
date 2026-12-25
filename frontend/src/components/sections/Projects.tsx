@@ -71,9 +71,15 @@ function TiltProjectCard({ project, index, isCompact = false }: { project: Proje
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.06 }}
+      initial={{ opacity: 0, x: index % 2 === 0 ? -24 : 24, y: 16 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      whileHover={isTouchDevice ? undefined : { y: -8 }}
+      transition={{
+        duration: 0.55,
+        delay: Math.min(index * 0.08, 0.32),
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className="perspective-1000 h-full flex flex-col"
     >
       <div

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { PROFILE } from "@/data/profile";
@@ -83,7 +82,13 @@ export default function Contact() {
 
         <div className="grid md:grid-cols-12 gap-10">
           {/* Info Column (md:col-span-5) */}
-          <AnimatedSection direction="left" className="md:col-span-5 flex flex-col justify-between gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-5 flex flex-col justify-between gap-6"
+          >
             <div className="glass glow-border-crimson rounded-2xl p-6 sm:p-8 space-y-6">
               <div>
                 <h3 className="text-xl font-bold text-slate-100 mb-1">Direct Channels</h3>
@@ -166,10 +171,16 @@ export default function Contact() {
                 </span>
               </div>
             </div>
-          </AnimatedSection>
+          </motion.div>
 
           {/* Form Column (md:col-span-7) */}
-          <AnimatedSection direction="right" className="md:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-7"
+          >
             <div className="glass glow-border-crimson rounded-2xl p-6 sm:p-8">
               <AnimatePresence mode="wait">
                 {status === "success" ? (
@@ -304,7 +315,7 @@ export default function Contact() {
                 )}
               </AnimatePresence>
             </div>
-          </AnimatedSection>
+          </motion.div>
         </div>
       </div>
     </section>

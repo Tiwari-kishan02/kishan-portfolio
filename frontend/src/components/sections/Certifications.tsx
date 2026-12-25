@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import AnimatedSection from "@/components/ui/AnimatedSection";
+import { motion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { ExternalLink, Award, Eye } from "lucide-react";
@@ -45,7 +45,13 @@ export default function Certifications() {
             const hasProofImages = Boolean(cert.proofImages && cert.proofImages.length > 0);
 
             return (
-              <AnimatedSection key={cert.title} delay={index * 0.1}>
+              <motion.div
+                key={cert.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <div className="h-full glass rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group border border-white/5 hover:border-crimson-800/40">
                   {/* Subtle top accent gradient */}
                   <div
@@ -153,7 +159,7 @@ export default function Certifications() {
                     </div>
                   )}
                 </div>
-              </AnimatedSection>
+              </motion.div>
             );
           })}
         </div>

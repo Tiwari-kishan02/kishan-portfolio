@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProgressBar from "@/components/ui/ProgressBar";
 import { BookOpen, Cloud, CheckCircle2, Clock, ArrowRight, ShieldCheck, Cpu, ExternalLink } from "lucide-react";
@@ -13,6 +13,13 @@ type JourneyTab = "dsa" | "cloud-devops";
 export default function LearningJourney() {
   const [activeTab, setActiveTab] = useState<JourneyTab>("dsa");
   const { dsaLanguage, dsaSolvedReal, dsaTopics = [], leetcodeUrl, cloudDevops } = PROFILE.learningJourney;
+  const roadmapRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: roadmapRef,
+    offset: ["start 85%", "end 55%"],
+  });
+  const roadmapLineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
     <section id="learning" className="py-24 px-6 relative">
@@ -76,6 +83,19 @@ export default function LearningJourney() {
         </div>
 
         {/* Tab Content Panels */}
+        <div ref={roadmapRef} className="relative">
+          {/* Scroll-drawn crimson timeline rail along the left edge of the journey */}
+          <div
+            className="hidden sm:block absolute left-3 top-2 bottom-2 w-0.5 bg-white/10 rounded-full"
+            aria-hidden="true"
+          />
+          <motion.div
+            style={{ scaleY: roadmapLineScaleY, transformOrigin: "top" }}
+            className="hidden sm:block absolute left-3 top-2 bottom-2 w-0.5 bg-gradient-to-b from-crimson-500 via-crimson-600 to-crimson-900 rounded-full shadow-[0_0_10px_rgba(229,56,59,0.5)]"
+            aria-hidden="true"
+          />
+
+          <div className="sm:pl-10">
         <AnimatePresence mode="wait">
           {activeTab === "dsa" ? (
             /* TAB 1: DSA IN C++ */
@@ -311,6 +331,8 @@ export default function LearningJourney() {
             </motion.div>
           )}
         </AnimatePresence>
+          </div>
+        </div>
       </div>
     </section>
   );
