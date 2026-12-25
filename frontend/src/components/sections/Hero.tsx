@@ -6,6 +6,7 @@ import { Github, Linkedin } from "@/components/ui/Icons";
 import ParticleCanvas from "@/components/ui/ParticleCanvas";
 import TypewriterText from "@/components/ui/TypewriterText";
 import DownloadCvButton from "@/components/ui/DownloadCvButton";
+import TechSphere from "@/components/ui/TechSphere";
 import { PROFILE } from "@/data/profile";
 
 const stagger = (i: number) => ({
@@ -205,19 +206,8 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Skills Marquee Bar */}
-      <div className="relative z-10 w-full mt-10 mb-8 py-3 border-y border-crimson-900/40 bg-surface-950/70 backdrop-blur-sm overflow-hidden">
-        <div className="flex w-[200%] animate-marquee select-none">
-          <div className="flex shrink-0 items-center gap-8 px-4 text-xs font-mono uppercase tracking-widest text-slate-400">
-            {PROFILE.skills.map((s) => s.name).concat(PROFILE.skills.map((s) => s.name)).map((skill, idx) => (
-              <span key={idx} className="flex items-center gap-3">
-                <span className="text-slate-300 font-semibold">{skill}</span>
-                <span className="text-crimson-500 font-black">♦</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Rotating 3D Tech Stack Sphere (desktop) / Opposing Dual Marquee (mobile) */}
+      <TechSphere />
 
       {/* Icon-Only Scroll Indicator (fixed stray link text) */}
       <motion.a

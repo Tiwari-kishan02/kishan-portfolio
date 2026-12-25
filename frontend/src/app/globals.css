@@ -247,6 +247,25 @@ html.intro-skipped #intro-container {
   animation: heroShine 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+/* ── Mobile Tech Stack Dual Marquee ──────────────────────────────────────── */
+@keyframes techMarqueeLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes techMarqueeRight {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.tech-marquee-left {
+  animation: techMarqueeLeft 28s linear infinite;
+}
+
+.tech-marquee-right {
+  animation: techMarqueeRight 32s linear infinite;
+}
+
 /* ── Stronger Accessible Grey Text Contrast on Near-Black ────────────────── */
 .text-slate-400 {
   color: #b4bac6;
